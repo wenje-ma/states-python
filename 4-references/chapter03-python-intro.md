@@ -581,7 +581,7 @@ math.e           # 2.718281828459045
 math.pi          # 3.141592653589793
 ```
 
-常用三角函数:`acos(x)` 反余弦弧度值;`asin(x)` 反正弦弧度值;`atan(x)` 反正切弧度值;`cos(x)` 弧度的余弦值;`hypot(x,y)` 欧几里得范数 sqrt(x*x+y*y);`sin(x)` 弧度的正弦值;`tan(x)` 弧度的正切值;`degrees(x)` 弧度转角度 (degrees(math.pi/2)=90.0);`radians(x)` 角度转弧度.
+常用三角函数:`acos(x)` 反余弦弧度值;`asin(x)` 反正弦弧度值;`atan(x)` 反正切弧度值;`cos(x)` 弧度的余弦值;`hypot(x,y)` Euclid 范数 sqrt(x*x+y*y);`sin(x)` 弧度的正弦值;`tan(x)` 弧度的正切值;`degrees(x)` 弧度转角度 (degrees(math.pi/2)=90.0);`radians(x)` 角度转弧度.
 
 导入模块后可用 `dir` 函数查看模块中包含的函数 (如 `dir(math)`).
 

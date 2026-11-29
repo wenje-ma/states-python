@@ -174,7 +174,7 @@ $$\nabla_{w}R=\frac{1}{n}X^{\top}\delta,\quad\frac{\partial{}R}{\partial{}b}=\fr
 
 | 实现 | 模型形式 | 梯度计算 | 参数更新 |
 |---|---|---|---|
-| 逻辑回归 | $w^{\top}x+b$ | 解析公式 | 牛顿法 |
+| 逻辑回归 | $w^{\top}x+b$ | 解析公式 | Newton 法 |
 | 手写线性网络 | $w^{\top}x+b$ | 解析公式 | 梯度下降 |
 | PyTorch 线性层 | nn.Linear | 自动微分 | 梯度下降 |
 
@@ -277,7 +277,7 @@ $$p_{i}=\sigma\left(x_{i}^{\top}w+b\right),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^
 
 **比较重点**: 函数形式与目标完全相同; 只改变梯度怎样获得, 参数怎样更新.
 
-## 参考解: 牛顿法
+## 参考解: Newton 法
 
 ```python
 beta = np.zeros(Xa.shape[1])  # 零初始化
@@ -290,7 +290,7 @@ for iteration in range(max_iter):
     r = np.clip(p * (1 - p), 1e-6, None)
     H = Xa.T @ (Xa * r[:, None]) / n + lam * P
 
-    # 牛顿更新
+    # Newton 更新
     step = np.linalg.solve(H + 1e-8 * np.eye(len(beta)), grad)
     beta -= step
 
@@ -373,7 +373,7 @@ objective 含交叉熵与 $L_2$ 惩罚; 梯度长度衡量参数是否接近稳�
 
 | 实现 | 准确率 | 对数损失 |
 |---|---|---|
-| 牛顿法 | 0.832 | 0.428 |
+| Newton 法 | 0.832 | 0.428 |
 | 手写梯度下降 | 0.832 | 0.428 |
 
 **观察**: 相同模型与目标充分收敛后, 不同更新方法给出相同的测试表现.
@@ -384,7 +384,7 @@ objective 含交叉熵与 $L_2$ 惩罚; 梯度长度衡量参数是否接近稳�
 
 | 实现 | $w_1$ | $w_2$ | $w_3$ | $w_4$ |
 |---|---|---|---|---|
-| 牛顿法 | 2.804 | -1.975 | 1.685 | -1.377 |
+| Newton 法 | 2.804 | -1.975 | 1.685 | -1.377 |
 | 手写梯度下降 | 2.803 | -1.975 | 1.685 | -1.377 |
 
 $$\cos\left(w_{\mathrm{logit}},w_{\mathrm{net}}\right)=1.000000,\quad\max_{i}\lvert{}p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}\rvert=9.5\times10^{-5}.$$
@@ -536,7 +536,7 @@ $$z=\mathbf{1}\left\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\right\}\quad\Longrightar
 
 ## 戛然而止 (1971)
 
-**1971 年 7 月 11 日**: Frank Rosenblatt 在切萨皮克湾的一次帆船事故中去世; 当天正是他的 43 岁生日.
+**1971 年 7 月 11 日**: Frank Rosenblatt 在 Chesapeake Bay 的一次帆船事故中去世; 当天正是他的 43 岁生日.
 
 - 感知机刚遭遇强烈质疑, 主要推动者又突然离场;
 - 研究资金和学术注意力逐渐转向符号人工智能;
