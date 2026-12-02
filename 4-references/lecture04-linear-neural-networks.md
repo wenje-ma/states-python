@@ -37,11 +37,11 @@ $$z=\sum_{j=1}^{p}w_{j}x^{(j)}+b=w^{\top}x+b,\quad{}h=\psi(z).$$
 |---|---|---|
 | 输入层 | 接收样本特征 | $x=(x^{(1)},\ldots,x^{(p)})^{\top}$ |
 | 隐藏层 | 学习中间表示 | 无 |
-| 输出层 | 产生模型预测 | $\widehat{y}=\psi(w^{\top}x+b)$ |
+| 输出层 | 产生模型预测 | $\hat{y}=\psi(w^{\top}x+b)$ |
 
 无隐藏层网络中, 输入直接连接到输出神经元:
 
-$$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\widehat{y}=\psi(z).$$
+$$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\hat{y}=\psi(z).$$
 
 > 说明: 输入层只表示输入变量, 通常不计为可训练层. 本讲把这种结构称为"无隐藏层网络".
 
@@ -63,7 +63,7 @@ $$Z=XW+\mathbf{1}_{n}b^{\top},\quad{}W\in\mathbb{R}^{p\times{}q},\quad{}b\in\mat
 
 | 任务 | 输出变换 | 损失 | 模型直接输出 |
 |---|---|---|---|
-| 实值回归 | 恒等映射 | 平方损失 | $\widehat{y}=z$ |
+| 实值回归 | 恒等映射 | 平方损失 | $\hat{y}=z$ |
 | 二分类 | Sigmoid | 交叉熵 | logit $z$ |
 
 > 本讲视角: 第 2 讲已由概率模型推导损失; 这里关注同一对应关系怎样嵌入神经网络计算图.
@@ -72,7 +72,7 @@ $$Z=XW+\mathbf{1}_{n}b^{\top},\quad{}W\in\mathbb{R}^{p\times{}q},\quad{}b\in\mat
 
 取分类阈值 0.5:
 
-$$\widehat{y}=\begin{cases}1,&p(x)\geq0.5,\\0,&p(x)<0.5.\end{cases}$$
+$$\hat{y}=\begin{cases}1,&p(x)\geq0.5,\\0,&p(x)<0.5.\end{cases}$$
 
 因为 $\sigma(z)\geq0.5$ 当且仅当 $z\geq0$, 边界为
 
@@ -120,7 +120,7 @@ $$\nabla_{w}R=\frac{1}{n}X^{\top}\delta,\quad\frac{\partial{}R}{\partial{}b}=\fr
 
 | 损失接口 | 输出误差信号 $\delta$ |
 |---|---|
-| 平方损失 | $\widehat{y}-y$ |
+| 平方损失 | $\hat{y}-y$ |
 | BCEWithLogitsLoss | $\sigma(z)-y$ |
 
 核心结构都是"输入表示乘以输出误差".

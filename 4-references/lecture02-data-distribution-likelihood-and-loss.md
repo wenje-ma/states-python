@@ -71,7 +71,7 @@ $$\mathcal{L}(\theta;x,y)=p_{\theta}(y\mid{}x)$$
 | 分布 $p_{\theta}(y\mid{}x)$ | 参数 $\theta$, 输入 $x$ | 可能输出 $y$ |
 | 似然 $\mathcal{L}(\theta;x,y)$ | 观测数据 $(x,y)$ | 参数 $\theta$ |
 
-$$\widehat{\theta}_{\mathrm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\mathcal{L}(\theta;x,y).$$
+$$\hat{\theta}_{\mathrm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\mathcal{L}(\theta;x,y).$$
 
 > 说明: 最大似然选择最支持观测数据的参数. 似然不是参数的概率分布.
 
@@ -87,7 +87,7 @@ $$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 最大似然估计为:
 
-$$\widehat{\theta}_{\mathrm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\hat{\theta}_{\mathrm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 ## 对数似然
 
@@ -543,11 +543,11 @@ $$R_{\mathrm{emp}}(f;\mathcal{D}_{n})=\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i}))
 
 给定模型空间 $\mathcal{F}$ 与损失函数 L, 经验风险最小化为:
 
-$$\widehat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f)=\arg\min_{f\in\mathcal{F}}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
+$$\hat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f)=\arg\min_{f\in\mathcal{F}}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
 
 对参数化模型 $\mathcal{F}=\{f_\theta:\theta\in\Theta\}$:
 
-$$\widehat{\theta}\in\arg\min_{\theta\in\Theta}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f_{\theta}(x_{i})).$$
+$$\hat{\theta}\in\arg\min_{\theta\in\Theta}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f_{\theta}(x_{i})).$$
 
 最大似然是经验风险最小化的特例, 此时 $L=-\log{}p_\theta$.
 
@@ -561,7 +561,7 @@ $$f_{\theta}(x)=\beta_{0}+\sum_{j=1}^{p}\beta_{j}x^{(j)},$$
 
 $$R_{\mathrm{emp}}(\theta)=\frac{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^{p}\beta_{j}x_{i}^{(j)})^{2}.$$
 
-因此 $\widehat{\theta}\in\arg\min_{\theta}R_{\mathrm{emp}}(\theta)$ 就是**最小二乘估计**.
+因此 $\hat{\theta}\in\arg\min_{\theta}R_{\mathrm{emp}}(\theta)$ 就是**最小二乘估计**.
 
 ## 训练风险的局限
 

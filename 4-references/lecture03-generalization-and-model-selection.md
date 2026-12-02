@@ -81,13 +81,13 @@ $$\sqrt{\frac{\log(2/0.05)}{2\times500}}\approx0.061.$$
 
 ## 选择偏差 (一个错误想法)
 
-设训练样本为 $\mathcal{D}_n$, 学习算法输出 $\widehat{f}_{\mathcal{D}_n}$. 一种看似合理的推理是
+设训练样本为 $\mathcal{D}_n$, 学习算法输出 $\hat{f}_{\mathcal{D}_n}$. 一种看似合理的推理是
 
-$$\mathbb{E}_{\mathcal{D}_n}R_{\mathrm{emp}}(f;\mathcal{D}_n)=R_{\mathrm{exp}}(f)\quad\Longrightarrow\quad{}R_{\mathrm{emp}}(\widehat{f}_{\mathcal{D}_n})\approx{}R_{\mathrm{exp}}(\widehat{f}_{\mathcal{D}_n}).$$
+$$\mathbb{E}_{\mathcal{D}_n}R_{\mathrm{emp}}(f;\mathcal{D}_n)=R_{\mathrm{exp}}(f)\quad\Longrightarrow\quad{}R_{\mathrm{emp}}(\hat{f}_{\mathcal{D}_n})\approx{}R_{\mathrm{exp}}(\hat{f}_{\mathcal{D}_n}).$$
 
-**问题在于**: 等式只对预先固定的 f 成立. 对数据选出的 $\widehat{f}_{\mathcal{D}_n}$,
+**问题在于**: 等式只对预先固定的 f 成立. 对数据选出的 $\hat{f}_{\mathcal{D}_n}$,
 
-$$Z_{i}=L\{Y_{i},\widehat{f}_{\mathcal{D}_n}(X_{i})\}$$
+$$Z_{i}=L\{Y_{i},\hat{f}_{\mathcal{D}_n}(X_{i})\}$$
 
 共同依赖整份训练样本, 不再具有上述独立同分布结构.
 
@@ -107,17 +107,17 @@ $$\varepsilon=\sqrt{\frac{\log(2\lvert\mathcal{F}\rvert/\delta)}{2n}}.$$
 
 $$\sup_{f\in\mathcal{F}}\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert\leq\sqrt{\frac{\log(2\lvert\mathcal{F}\rvert/\delta)}{2n}}.$$
 
-**解决的问题**: 一致界同时控制全部候选函数, 因此允许算法再根据数据选择 $\widehat{f}_{\mathcal{D}_n}\in\mathcal{F}$.
+**解决的问题**: 一致界同时控制全部候选函数, 因此允许算法再根据数据选择 $\hat{f}_{\mathcal{D}_n}\in\mathcal{F}$.
 
 ## ERM 保证
 
 令经验风险最小化模型与类内最优模型分别为
 
-$$\widehat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f),\quad{}f_{\mathcal{F}}^{*}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{exp}}(f).$$
+$$\hat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f),\quad{}f_{\mathcal{F}}^{*}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{exp}}(f).$$
 
 在一致界成立的事件上:
 
-$$R_{\mathrm{exp}}(\widehat{f})\leq{}R_{\mathrm{emp}}(\widehat{f})+\varepsilon\quad(\text{一致界})$$
+$$R_{\mathrm{exp}}(\hat{f})\leq{}R_{\mathrm{emp}}(\hat{f})+\varepsilon\quad(\text{一致界})$$
 
 $$\leq{}R_{\mathrm{emp}}(f_{\mathcal{F}}^{*})+\varepsilon\quad(\text{ERM})$$
 
@@ -165,9 +165,9 @@ $\lambda$ 越大, 对低复杂度模型的偏好越强.
 
 ## 测试误差
 
-设独立测试集为 $\mathcal{D}_{\mathrm{te}}=\{(X_{i}^{\mathrm{te}},Y_{i}^{\mathrm{te}})\}_{i=1}^{m}$. 对已训练模型 $\widehat{f}$, 测试误差定义为
+设独立测试集为 $\mathcal{D}_{\mathrm{te}}=\{(X_{i}^{\mathrm{te}},Y_{i}^{\mathrm{te}})\}_{i=1}^{m}$. 对已训练模型 $\hat{f}$, 测试误差定义为
 
-$$R_{\mathrm{test}}(\widehat{f})=\frac{1}{m}\sum_{i=1}^{m}L\{Y_{i}^{\mathrm{te}},\widehat{f}(X_{i}^{\mathrm{te}})\}.$$
+$$R_{\mathrm{test}}(\hat{f})=\frac{1}{m}\sum_{i=1}^{m}L\{Y_{i}^{\mathrm{te}},\hat{f}(X_{i}^{\mathrm{te}})\}.$$
 
 测试集不参与参数拟合, 模型比较或超参数选择.
 
@@ -175,9 +175,9 @@ $$R_{\mathrm{test}}(\widehat{f})=\frac{1}{m}\sum_{i=1}^{m}L\{Y_{i}^{\mathrm{te}}
 
 **命题 2**: 若测试集与模型构造过程独立, 并与训练数据来自同一分布, 则
 
-$$\mathbb{E}[R_{\mathrm{test}}(\widehat{f})\mid\widehat{f}]=R_{\mathrm{exp}}(\widehat{f}).$$
+$$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
 
-原因是给定 $\widehat{f}$ 后, 每个测试损失均满足 $\mathbb{E}[L\{Y_i^{\mathrm{te}},\widehat{f}(X_i^{\mathrm{te}})\}\mid\widehat{f}]=R_{\mathrm{exp}}(\widehat{f})$.
+原因是给定 $\hat{f}$ 后, 每个测试损失均满足 $\mathbb{E}[L\{Y_i^{\mathrm{te}},\hat{f}(X_i^{\mathrm{te}})\}\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f})$.
 
 ## 独立性
 
@@ -215,7 +215,7 @@ $$\mathbb{E}[R_{\mathrm{test}}(\widehat{f})\mid\widehat{f}]=R_{\mathrm{exp}}(\wi
 
 对固定输入 x, 平方预测误差可分解为:
 
-$$\mathbb{E}[(Y-\widehat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\widehat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\mathrm{Var}_{\mathcal{D}}\{\widehat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
+$$\mathbb{E}[(Y-\hat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\hat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\mathrm{Var}_{\mathcal{D}}\{\hat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
 
 ### 偏差与方差
 
@@ -234,7 +234,7 @@ $$\mathbb{E}[(Y-\widehat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x
 
 在平方损失下, 参数估计为:
 
-$$\widehat{w}_{M}\in\arg\min_{w}\frac{1}{n}\sum_{i=1}^{n}\{y_{i}-f_{M}(x_{i};w)\}^{2}.$$
+$$\hat{w}_{M}\in\arg\min_{w}\frac{1}{n}\sum_{i=1}^{n}\{y_{i}-f_{M}(x_{i};w)\}^{2}.$$
 
 当 M 增大, 函数类嵌套扩张, 因此训练误差不会上升; 测试误差则未必单调下降.
 
@@ -281,11 +281,11 @@ $$\widehat{w}_{M}\in\arg\min_{w}\frac{1}{n}\sum_{i=1}^{n}\{y_{i}-f_{M}(x_{i};w)\
 
 ## 验证集选择
 
-设 $m\in\mathcal{M}$ 表示候选模型或超参数设定. 在训练集上得到 $\widehat{f}_m$, 并计算
+设 $m\in\mathcal{M}$ 表示候选模型或超参数设定. 在训练集上得到 $\hat{f}_m$, 并计算
 
-$$\widehat{R}_{\mathrm{val}}(\widehat{f}_{m})=\frac{1}{n_{\mathrm{val}}}\sum_{i=1}^{n_{\mathrm{val}}}L\{y_{i}^{\mathrm{val}},\widehat{f}_{m}(x_{i}^{\mathrm{val}})\}.$$
+$$\hat{R}_{\mathrm{val}}(\hat{f}_{m})=\frac{1}{n_{\mathrm{val}}}\sum_{i=1}^{n_{\mathrm{val}}}L\{y_{i}^{\mathrm{val}},\hat{f}_{m}(x_{i}^{\mathrm{val}})\}.$$
 
-选择规则为 $\widehat{m}\in\arg\min_{m\in\mathcal{M}}\widehat{R}_{\mathrm{val}}(\widehat{f}_m)$.
+选择规则为 $\hat{m}\in\arg\min_{m\in\mathcal{M}}\hat{R}_{\mathrm{val}}(\hat{f}_m)$.
 
 ### 选择例子
 
@@ -306,7 +306,7 @@ $$\widehat{R}_{\mathrm{val}}(\widehat{f}_{m})=\frac{1}{n_{\mathrm{val}}}\sum_{i=
 
 第 k 次用 $\mathcal{D}\setminus\mathcal{D}_k$ 拟合, 在 $\mathcal{D}_k$ 上验证:
 
-$$\widehat{\mathrm{CV}}_{K}=\frac{1}{K}\sum_{k=1}^{K}\widehat{R}_{\mathrm{val}}^{(k)}.$$
+$$\hat{\mathrm{CV}}_{K}=\frac{1}{K}\sum_{k=1}^{K}\hat{R}_{\mathrm{val}}^{(k)}.$$
 
 每个样本恰好作为一次验证样本.
 
@@ -318,7 +318,7 @@ $$\widehat{\mathrm{CV}}_{K}=\frac{1}{K}\sum_{k=1}^{K}\widehat{R}_{\mathrm{val}}^
 
 1. 固定同一组 K 个数据折;
 2. 重复 K 次训练与验证;
-3. 计算平均验证误差 $\widehat{\mathrm{CV}}_K(m)$;
+3. 计算平均验证误差 $\hat{\mathrm{CV}}_K(m)$;
 4. 比较候选模型并选择最优设定;
 5. 在全部训练数据上重新拟合.
 
