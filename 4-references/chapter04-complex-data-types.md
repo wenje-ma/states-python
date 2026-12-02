@@ -339,11 +339,11 @@ np.arange(1.5, -2, -0.5)  # array([1.5, 1. , 0.5, 0. , -0.5, -1. , -1.5])
 
 ### 案例: Leibniz 公式计算 π
 
-$$\pi=4\left(1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\frac{1}{9}-\frac{1}{11}+\cdots\right)$$
+$$\pi=4(1-\frac{1}{3}+\frac{1}{5}-\frac{1}{7}+\frac{1}{9}-\frac{1}{11}+\cdots)$$
 
 改写为 (先加所有正项, 再减所有负项的和):
 
-$$\pi=4\left(1+\frac{1}{5}+\frac{1}{9}+\frac{1}{13}+\cdots\right)-4\left(\frac{1}{3}+\frac{1}{7}+\frac{1}{11}+\cdots\right)$$
+$$\pi=4(1+\frac{1}{5}+\frac{1}{9}+\frac{1}{13}+\cdots)-4(\frac{1}{3}+\frac{1}{7}+\frac{1}{11}+\cdots)$$
 
 ```python
 positive_term_denominators = np.arange(1, 1e6, 4)
@@ -355,11 +355,11 @@ negative_terms = 1 / (positive_term_denominators + 2)
 
 ### 案例: Wallis 公式计算 π
 
-$$\pi=2\cdot\left(\frac{2}{1}\cdot\frac{2}{3}\cdot\frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdots\right)$$
+$$\pi=2\cdot(\frac{2}{1}\cdot\frac{2}{3}\cdot\frac{4}{3}\cdot\frac{4}{5}\cdot\frac{6}{5}\cdot\frac{6}{7}\cdots)$$
 
 调整为:
 
-$$\pi=2\cdot\left(\frac{2}{1}\cdot\frac{4}{3}\cdot\frac{6}{5}\cdots\frac{10^{6}}{999999}\right)\left(\frac{2}{3}\cdot\frac{4}{5}\cdot\frac{6}{7}\cdots\frac{10^{6}}{10^{6}+1}\right)$$
+$$\pi=2\cdot(\frac{2}{1}\cdot\frac{4}{3}\cdot\frac{6}{5}\cdots\frac{10^{6}}{999999})(\frac{2}{3}\cdot\frac{4}{5}\cdot\frac{6}{7}\cdots\frac{10^{6}}{10^{6}+1})$$
 
 ```python
 even = np.arange(2, 1000001, 2)

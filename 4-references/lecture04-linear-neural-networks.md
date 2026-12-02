@@ -14,7 +14,7 @@
 [图: 左侧 4 个深蓝圆点 (输入层) 经深蓝连线汇聚到中间橙色圆点 (神经元), 再经灰色带箭头连线指向右侧深蓝圆点 (输出层)]
 
 - 箭头表示计算由输入端流向输出端;
-- 左侧圆圈 (输入层): 每个圆圈表示一个输入特征 $x^{\left(j\right)}$;
+- 左侧圆圈 (输入层): 每个圆圈表示一个输入特征 $x^{(j)}$;
 - 中间圆圈 (神经元): 汇总输入并完成一次计算;
 - 连接线: 信息传递方向, 每条线对应一个权重 $w_j$;
 - 右侧圆圈 (输出层): 表示模型给出的预测结果.
@@ -23,9 +23,9 @@
 
 **定义 1 (神经元) **: 神经元是神经网络的基本计算单元: 接收输入, 计算加权和, 再经输出变换产生结果.
 
-对输入向量 $x=\left(x^{\left(1\right)},\cdots,x^{\left(p\right)}\right)^{\top}$:
+对输入向量 $x=(x^{(1)},\cdots,x^{(p)})^{\top}$:
 
-$$z=\sum_{j=1}^{p}w_{j}x^{\left(j\right)}+b=w^{\top}x+b,\quad{}h=\psi\left(z\right).$$
+$$z=\sum_{j=1}^{p}w_{j}x^{(j)}+b=w^{\top}x+b,\quad{}h=\psi(z).$$
 
 - 权重 $w_j$ 控制第 j 个输入的作用;
 - 偏置 b 调整整体输出水平;
@@ -35,13 +35,13 @@ $$z=\sum_{j=1}^{p}w_{j}x^{\left(j\right)}+b=w^{\top}x+b,\quad{}h=\psi\left(z\rig
 
 | 层 | 作用 | 本讲中的形式 |
 |---|---|---|
-| 输入层 | 接收样本特征 | $x=\left(x^{\left(1\right)},\ldots,x^{\left(p\right)}\right)^{\top}$ |
+| 输入层 | 接收样本特征 | $x=(x^{(1)},\ldots,x^{(p)})^{\top}$ |
 | 隐藏层 | 学习中间表示 | 无 |
-| 输出层 | 产生模型预测 | $\widehat{y}=\psi\left(w^{\top}x+b\right)$ |
+| 输出层 | 产生模型预测 | $\widehat{y}=\psi(w^{\top}x+b)$ |
 
 无隐藏层网络中, 输入直接连接到输出神经元:
 
-$$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\widehat{y}=\psi\left(z\right).$$
+$$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\widehat{y}=\psi(z).$$
 
 > 说明: 输入层只表示输入变量, 通常不计为可训练层. 本讲把这种结构称为"无隐藏层网络".
 
@@ -72,27 +72,27 @@ $$Z=XW+\mathbf{1}_{n}b^{\top},\quad{}W\in\mathbb{R}^{p\times{}q},\quad{}b\in\mat
 
 取分类阈值 0.5:
 
-$$\widehat{y}=\begin{cases}1,&p\left(x\right)\geq0.5,\\0,&p\left(x\right)<0.5.\end{cases}$$
+$$\widehat{y}=\begin{cases}1,&p(x)\geq0.5,\\0,&p(x)<0.5.\end{cases}$$
 
-因为 $\sigma\left(z\right)\geq0.5$ 当且仅当 $z\geq0$, 边界为
+因为 $\sigma(z)\geq0.5$ 当且仅当 $z\geq0$, 边界为
 
 $$w^{\top}x+b=0.$$
 
 [图: 二分类散点图, 一条斜向黑线将蓝色圆点 (左侧浅蓝区) 与橙色三角 (右侧浅米色区) 分开]
 
-> 说明: 概率 $p\left(x\right)$ 是输入的非线性函数, 但决策边界仍是线性的超平面.
+> 说明: 概率 $p(x)$ 是输入的非线性函数, 但决策边界仍是线性的超平面.
 
 ## 从经验风险到参数更新
 
-第 2 讲已经把训练写成 $\min_{\theta}R_{\mathrm{emp}}\left(\theta\right)$.
+第 2 讲已经把训练写成 $\min_{\theta}R_{\mathrm{emp}}(\theta)$.
 
 一阶近似给出:
 
-$$R\left(\theta+\Delta\theta\right)\approx{}R\left(\theta\right)+\nabla{}R\left(\theta\right)^{\top}\Delta\theta.$$
+$$R(\theta+\Delta\theta)\approx{}R(\theta)+\nabla{}R(\theta)^{\top}\Delta\theta.$$
 
 因此负梯度是局部下降方向:
 
-$$\theta^{\left(t+1\right)}=\theta^{\left(t\right)}-\eta\nabla{}R_{\mathrm{emp}}\left(\theta^{\left(t\right)}\right)$$
+$$\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$$
 
 - $\eta$ 学习率, 控制更新步长;
 - $t$ 迭代次数;
@@ -121,18 +121,18 @@ $$\nabla_{w}R=\frac{1}{n}X^{\top}\delta,\quad\frac{\partial{}R}{\partial{}b}=\fr
 | 损失接口 | 输出误差信号 $\delta$ |
 |---|---|
 | 平方损失 | $\widehat{y}-y$ |
-| BCEWithLogitsLoss | $\sigma\left(z\right)-y$ |
+| BCEWithLogitsLoss | $\sigma(z)-y$ |
 
 核心结构都是"输入表示乘以输出误差".
 
 ## 算法步骤 (梯度下降)
 
-给定训练集, 初值 $\theta^{\left(0\right)}$, 学习率 $\eta$ 和最大迭代次数 T:
+给定训练集, 初值 $\theta^{(0)}$, 学习率 $\eta$ 和最大迭代次数 T:
 
 1. 使用全部训练样本计算预测;
-2. 计算经验风险 $R_{\mathrm{emp}}\left(\theta^{\left(t\right)}\right)$;
-3. 计算完整梯度 $\nabla{}R_{\mathrm{emp}}\left(\theta^{\left(t\right)}\right)$;
-4. 更新参数 $\theta^{\left(t+1\right)}=\theta^{\left(t\right)}-\eta\nabla{}R_{\mathrm{emp}}\left(\theta^{\left(t\right)}\right)$;
+2. 计算经验风险 $R_{\mathrm{emp}}(\theta^{(t)})$;
+3. 计算完整梯度 $\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$;
+4. 更新参数 $\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$;
 5. 达到停止条件时结束, 否则继续迭代.
 
 常用停止条件包括: 达到最大迭代次数, 梯度足够小或风险变化足够小.
@@ -273,7 +273,7 @@ print("test mean:", np.round(X_eval.mean(0)[:3], 3))
 
 三种实现都使用:
 
-$$p_{i}=\sigma\left(x_{i}^{\top}w+b\right),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^{n}\left[-y_{i}\log{}p_{i}-\left(1-y_{i}\right)\log\left(1-p_{i}\right)\right]+\frac{\lambda}{2}\lVert{}w\rVert_{2}^{2}.$$
+$$p_{i}=\sigma(x_{i}^{\top}w+b),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^{n}[-y_{i}\log{}p_{i}-(1-y_{i})\log(1-p_{i})]+\frac{\lambda}{2}\lVert{}w\rVert_{2}^{2}.$$
 
 **比较重点**: 函数形式与目标完全相同; 只改变梯度怎样获得, 参数怎样更新.
 
@@ -315,7 +315,7 @@ class LinearBinaryNet:
         return sigmoid(self.forward(X))
 ```
 
-`forward` 返回 $z=Xw+b\mathbf{1}$;`predict_proba` 返回 $p=\sigma\left(z\right)$.
+`forward` 返回 $z=Xw+b\mathbf{1}$;`predict_proba` 返回 $p=\sigma(z)$.
 
 ## 梯度下降训练
 
@@ -387,7 +387,7 @@ objective 含交叉熵与 $L_2$ 惩罚; 梯度长度衡量参数是否接近稳�
 | Newton 法 | 2.804 | -1.975 | 1.685 | -1.377 |
 | 手写梯度下降 | 2.803 | -1.975 | 1.685 | -1.377 |
 
-$$\cos\left(w_{\mathrm{logit}},w_{\mathrm{net}}\right)=1.000000,\quad\max_{i}\lvert{}p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}\rvert=9.5\times10^{-5}.$$
+$$\cos(w_{\mathrm{logit}},w_{\mathrm{net}})=1.000000,\quad\max_{i}\lvert{}p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}\rvert=9.5\times10^{-5}.$$
 
 优化路径不同, 但参数方向和测试概率几乎完全一致.
 
@@ -444,7 +444,7 @@ with torch.no_grad():
         parameter.grad.zero_()
 ```
 
-**对应关系**: parameter ↔ $\theta$, parameter.grad ↔ $\nabla{}R_{\mathrm{emp}}\left(\theta\right)$.`torch.no_grad()` 表示参数更新本身不参与梯度计算.
+**对应关系**: parameter ↔ $\theta$, parameter.grad ↔ $\nabla{}R_{\mathrm{emp}}(\theta)$.`torch.no_grad()` 表示参数更新本身不参与梯度计算.
 
 ## 课堂练习
 
@@ -486,7 +486,7 @@ with torch.no_grad():
 
 1943 年的问题: 如果神经元只有"激活"和"不激活"两种状态, 思维能否写成逻辑运算?
 
-$$z=\mathbf{1}\left\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\right\}\quad\Longrightarrow\quad\text{AND,OR,NOT等逻辑规则}.$$
+$$z=\mathbf{1}\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\}\quad\Longrightarrow\quad\text{AND,OR,NOT等逻辑规则}.$$
 
 - McCulloch 提出神经问题, Pitts 提供逻辑工具;
 - 两人将神经活动写成命题逻辑.
@@ -518,7 +518,7 @@ $$z=\mathbf{1}\left\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\right\}\quad\Longrightar
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
 
-正类位于两个对角点 $\left(0,1\right),\left(1,0\right)$; 负类位于另外两个对角点 $\left(0,0\right),\left(1,1\right)$. **不存在一条直线将两类完全分开**.
+正类位于两个对角点 $(0,1),(1,0)$; 负类位于另外两个对角点 $(0,0),(1,1)$. **不存在一条直线将两类完全分开**.
 
 **反转与出路**: 四行真值表揭示了单层感知机的边界. 隐藏层可以组合多个线性边界, 难点转为如何训练隐藏层.
 
