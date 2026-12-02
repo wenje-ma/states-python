@@ -56,14 +56,14 @@ $$
 针对中缺失成分, 本文参照侯兴汉等 (2026) **提出一种基于滑动窗口的支持向量回归 (SVR) 插补方法, 通过分阶段网格搜索与 $5$ 折交叉验证优化模型超参数**的思路, 将之改造适配截面数据, 拟合 Gauss 核 SVR 模型
 
 $$
-\argmin_{\boldsymbol{w},b,\xi,\xi^{*}}\frac{1}{2}\left\|\boldsymbol{w}\right\|^{2}+C\sum_{j=1}^{m}(\xi_{j}+\xi_{j}^{*})
+\argmin_{\boldsymbol{w},b,\xi,\xi^{*}}\frac{1}{2}\lVert\boldsymbol{w}\rVert^{2}+C\sum_{j=1}^{m}(\xi_{j}+\xi_{j}^{*})
 $$
 
 $$
-K(\boldsymbol{x}_{i},\boldsymbol{x}_{j})=\exp(-\gamma\left\|\boldsymbol{x}_{i}-\boldsymbol{x}_{j}\right\|^{2})
+K(\boldsymbol{x}_{i},\boldsymbol{x}_{j})=\exp(-\gamma\lVert\boldsymbol{x}_{i}-\boldsymbol{x}_{j}\rVert^{2})
 $$
 
-其中 $\boldsymbol{w}$ 为超平面法向量, $b$ 为偏置项, $\xi_j$, $\xi_j^{*}$ 为第 $j$ 个训练样本的上, 下松弛变量, $C$ 为惩罚系数, $m$ 为参与训练的样本数; $K(\boldsymbol{x}_i,\boldsymbol{x}_j)$ 为样本 $\boldsymbol{x}_i$ 与 $\boldsymbol{x}_j$ 之间的 Gauss 核函数值, $\gamma$ 为核宽度参数, $\left\|\cdot\right\|$ 表示 Euclid 范数. 仅对 $R^2$ 较高, 关联可信的 $\mathrm{K_2O}$, $\mathrm{PbO}$, $\mathrm{BaO}$ 开展数值插补, 其余中缺失成分因拟合效果差仅保留二值特征, 保证插补结果稳健无畸变.
+其中 $\boldsymbol{w}$ 为超平面法向量, $b$ 为偏置项, $\xi_j$, $\xi_j^{*}$ 为第 $j$ 个训练样本的上, 下松弛变量, $C$ 为惩罚系数, $m$ 为参与训练的样本数; $K(\boldsymbol{x}_i,\boldsymbol{x}_j)$ 为样本 $\boldsymbol{x}_i$ 与 $\boldsymbol{x}_j$ 之间的 Gauss 核函数值, $\gamma$ 为核宽度参数, $\lVert\cdot\rVert$ 表示 Euclid 范数. 仅对 $R^2$ 较高, 关联可信的 $\mathrm{K_2O}$, $\mathrm{PbO}$, $\mathrm{BaO}$ 开展数值插补, 其余中缺失成分因拟合效果差仅保留二值特征, 保证插补结果稳健无畸变.
 
 #### 采样点聚合
 
@@ -211,7 +211,7 @@ $$
 \mathrm{d}=\frac{\overline{x}_{1,d}-\overline{x}_{0,d}}{s_{p}},
 $$
 
-$\mathrm{d}>0$ 表示风化后含量升高, $\mathrm{d}<0$ 表示下降, $\left|\mathrm{d}\right|$ 约 $0.2,0.5,0.8$ 分别对应小, 中, 大效应.
+$\mathrm{d}>0$ 表示风化后含量升高, $\mathrm{d}<0$ 表示下降, $\lvert\mathrm{d}\rvert$ 约 $0.2,0.5,0.8$ 分别对应小, 中, 大效应.
 
 #### 实践效果
 
@@ -270,7 +270,7 @@ $$
 预测合理性以标准化偏差检验: 设反推所得风化前含量的均值为 $\overline{\widehat{x}}_{d}$, 与无风化组均值 $\overline{x}_{0,d}$, 样本标准差 $s_{0,d}$ 比较
 
 $$
-\frac{\left|\overline{\widehat{x}}_{d}-\overline{x}_{0,d}\right|}{s_{0,d}}<1
+\frac{\lvert\overline{\widehat{x}}_{d}-\overline{x}_{0,d}\rvert}{s_{0,d}}<1
 $$
 
 小于 $1$ 表示反推结果落在无风化组均值一倍标准差之内, 预测与未风化样本分布一致.
@@ -420,10 +420,10 @@ $$
 K-means 以簇内离差平方和最小为目标, 将样本划分为 $K$ 个互不相交的簇 $\mathcal{G}_1,\dots,\mathcal{G}_K$, 簇 $k$ 的质心 $\mu_k$ 取簇内特征均值, 目标函数
 
 $$
-J_K=\sum_{k=1}^{K}\sum_{i\in\mathcal{G}_k}\sum_{d\in\mathcal{Q}}(z_{id}-\mu_{kd})^{2},\quad\mu_{kd}=\frac{1}{\left|\mathcal{G}_k\right|}\sum_{i\in\mathcal{G}_k}z_{id},
+J_K=\sum_{k=1}^{K}\sum_{i\in\mathcal{G}_k}\sum_{d\in\mathcal{Q}}(z_{id}-\mu_{kd})^{2},\quad\mu_{kd}=\frac{1}{\lvert\mathcal{G}_k\rvert}\sum_{i\in\mathcal{G}_k}z_{id},
 $$
 
-其中 $\left|\mathcal{G}_k\right|$ 为簇 $k$ 的样本数; 通过"样本分配至最近质心—按簇均值更新质心"交替迭代直至收敛. K-means++ 改进初始质心选取: 依次挑选初始质心, 候选样本以与已选质心最短距离的平方成正比概率被选中, 以降低初始值对局部最优的影响 (刘振文等, 2025).
+其中 $\lvert\mathcal{G}_k\rvert$ 为簇 $k$ 的样本数; 通过"样本分配至最近质心—按簇均值更新质心"交替迭代直至收敛. K-means++ 改进初始质心选取: 依次挑选初始质心, 候选样本以与已选质心最短距离的平方成正比概率被选中, 以降低初始值对局部最优的影响 (刘振文等, 2025).
 
 
 #### 轮廓系数与类数选择
@@ -441,7 +441,7 @@ $$
 为检验划分不依赖特定算法, 以 Ward 层次聚类作对照: 从每样本一类出发, 每次合并使簇内离差平方和增量
 
 $$
-\Delta{}J_{k\ell}=\frac{\left|\mathcal{G}_k\right|\,\left|\mathcal{G}_\ell\right|}{\left|\mathcal{G}_k\right|+\left|\mathcal{G}_\ell\right|}\sum_{d\in\mathcal{Q}}(\mu_{kd}-\mu_{\ell{}d})^{2}
+\Delta{}J_{k\ell}=\frac{\lvert\mathcal{G}_k\rvert\,\lvert\mathcal{G}_\ell\rvert}{\lvert\mathcal{G}_k\rvert+\lvert\mathcal{G}_\ell\rvert}\sum_{d\in\mathcal{Q}}(\mu_{kd}-\mu_{\ell{}d})^{2}
 $$
 
 最小的两簇, 所得树状划分应与 K-means++ 的结构一致.
@@ -455,7 +455,7 @@ $$
 t_{kd}=\frac{\overline{C}_{k,d}-\overline{C}_{d}}{s_{d}}
 $$
 
-其中 $\overline{C}_{k,d}$ 为簇 $k$ 在成分 $d$ 上的均值, $\overline{C}_{d}$ 为同类型全体样本的均值; 以同类型样本标准差 $s_d$ 为单位度量 (表注中以 $\sigma$ 表示), $\left|t_{kd}\right|$ 明显大于 $1$ 的成分即该亚类的主导差异成分 (表 6-2), 据此按玻璃化学特征命名亚类 (彭丽红等, 2024).
+其中 $\overline{C}_{k,d}$ 为簇 $k$ 在成分 $d$ 上的均值, $\overline{C}_{d}$ 为同类型全体样本的均值; 以同类型样本标准差 $s_d$ 为单位度量 (表注中以 $\sigma$ 表示), $\lvert{}t_{kd}\rvert$ 明显大于 $1$ 的成分即该亚类的主导差异成分 (表 6-2), 据此按玻璃化学特征命名亚类 (彭丽红等, 2024).
 
 
 #### 实践效果
@@ -538,7 +538,7 @@ $$
 P_i=\frac{1}{1+e^{-\eta_i}},\quad\eta_{i}=a_{0}+\sum_{d=1}^{14}a_{d}z_{id},
 $$
 
-$P_i>0.5$ 判为铅钡; 随机森林与深度决策树给出类别投票, 三模型多数表决得最终类别, 置信度 $\left|P_i-0.5\right|\times2$ 反映判据强弱.
+$P_i>0.5$ 判为铅钡; 随机森林与深度决策树给出类别投票, 三模型多数表决得最终类别, 置信度 $\lvert{}P_i-0.5\rvert\times2$ 反映判据强弱.
 
 
 #### 风化样本的假设-验证判别
@@ -564,7 +564,7 @@ $$
 对无风化样本, 判别输入即观测成分. 设逻辑回归给出的铅钡概率为 $P_i$ (同 7.1), 随机森林与决策树各投一票, 则样本类别与置信度分别为
 
 $$
-\widehat{y}_i=\begin{cases}\text{铅钡},&P_i>0.5,\\\text{高钾},&P_i\le0.5,\end{cases}\quad{}c_i=\left|P_i-0.5\right|\times2,
+\widehat{y}_i=\begin{cases}\text{铅钡},&P_i>0.5,\\\text{高钾},&P_i\le0.5,\end{cases}\quad{}c_i=\lvert{}P_i-0.5\rvert\times2,
 $$
 
 $c_i\in[0,1]$ 反映概率偏离判界 $0.5$ 的程度, 越大判别越可信; 三模型多数表决作为最终类别的一致性依据.
@@ -590,7 +590,7 @@ $8$ 件未知样品的判别依据与结果如表 7-1 所示.
 |A7|风化|$0.17$|$0.02$|—|高钾|$0.97$
 |A8|无风化|$0.91$|—|—|铅钡|$0.83$|
 
-注: 判别概率为逻辑回归输出的 P(铅钡), P(铅钡)$>0.5$ 判为铅钡;"—"表示无风化样本不做还原, 或关键成分缺失, 还原结果超出物理范围导致假设不可行; 置信度 $=\left|P-0.5\right|\times2$.
+注: 判别概率为逻辑回归输出的 P(铅钡), P(铅钡)$>0.5$ 判为铅钡;"—"表示无风化样本不做还原, 或关键成分缺失, 还原结果超出物理范围导致假设不可行; 置信度 $=\lvert{}P-0.5\rvert\times2$.
 
 表 7-1 显示, A1, A6, A7 判为高钾, A2, A3, A4, A5, A8 判为铅钡. 未风化样本 A1, A3, A4, A8 的成分即为风化前近似, 直接判别置信度均不低于 $0.72$; 风化样本 A6, A7 的高钾假设还原完全自洽, 还原后 $\mathrm{SiO_2}$ 约 $58\%$, $\mathrm{K_2O}$ 约 $12.7\%$, 与未风化高钾样本画像一致, 置信度超过 $0.97$; A2, A5 的检出成分过少或还原结果超出物理范围, 假设-验证不可行, 但直接判别三模型投票一致且置信度高于 $0.78$, 结论可靠.
 

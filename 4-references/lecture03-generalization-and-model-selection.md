@@ -36,7 +36,7 @@ $$R_{\mathrm{emp}}(f;\mathcal{D}_{n})=\frac{1}{n}\sum_{i=1}^{n}L\{y_{i},f(x_{i})
 
 $$G(f;\mathcal{D}_{n})=R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n}).$$
 
-泛化分析通常控制其绝对值: $\left|R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n})\right|$.
+泛化分析通常控制其绝对值: $\lvert{}R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n})\rvert$.
 
 > 说明: 小训练误差不等于小期望风险; 二者差距仍需控制.
 
