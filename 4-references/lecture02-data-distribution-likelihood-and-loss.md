@@ -13,7 +13,7 @@
 
 第 1 讲给出了学习问题的两个要素:
 
-$$\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n},\quad\mathcal{F}=\{f_{\theta}:\theta\in\Theta\}.$$
+$$\cal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n},\quad\cal{F}=\{f_{\theta}:\theta\in\Theta\}.$$
 
 - 数据: 提供已观测的输入与输出;
 - 模型空间: 规定允许考虑的候选模型;
@@ -23,9 +23,9 @@ $$\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n},\quad\mathcal{F}=\{f_{\theta}:\the
 
 ## 损失函数
 
-**定义 1 (损失函数) **: 设真实输出为 $y\in\mathcal{Y}$, 模型行动或预测为 $a\in\mathcal{A}$. 损失函数是映射
+**定义 1 (损失函数) **: 设真实输出为 $y\in\cal{Y}$, 模型行动或预测为 $a\in\cal{A}$. 损失函数是映射
 
-$$L:\mathcal{Y}\times\mathcal{A}\longrightarrow\left[0,\infty\right),$$
+$$L:\cal{Y}\times\cal{A}\longrightarrow\left[0,\infty\right),$$
 
 其中 $L(y,a)$ 衡量预测 a 与真实输出 y 的偏离.
 
@@ -54,7 +54,7 @@ $p_{\theta}(y\mid{}x)$ 可表示概率质量函数或概率密度函数.
 - **离散输出**: $p_{\theta}(y\mid{}x)=P_{\theta}(Y=y\mid{}X=x)$, 可直接解释为概率;
 - **连续输出**: $p_{\theta}(y\mid{}x)$ 是密度, 区间概率由积分得到:
 
-$$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,\mathrm{d}y.$$
+$$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,\rm{d}y.$$
 
 > 说明: 连续变量在单点上的概率为零. 似然使用观测点处的密度值, 而不是"该点发生的概率".
 
@@ -62,24 +62,24 @@ $$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,\mathrm
 
 观测到 $(x,y)$ 后, 将数据固定, 把
 
-$$\mathcal{L}(\theta;x,y)=p_{\theta}(y\mid{}x)$$
+$$\cal{L}(\theta;x,y)=p_{\theta}(y\mid{}x)$$
 
 视为参数 $\theta$ 的函数, 称为**似然函数**.
 
 | 表达 | 固定对象 | 变化对象 |
 |---|---|---|
 | 分布 $p_{\theta}(y\mid{}x)$ | 参数 $\theta$, 输入 $x$ | 可能输出 $y$ |
-| 似然 $\mathcal{L}(\theta;x,y)$ | 观测数据 $(x,y)$ | 参数 $\theta$ |
+| 似然 $\cal{L}(\theta;x,y)$ | 观测数据 $(x,y)$ | 参数 $\theta$ |
 
-$$\hat{\theta}_{\mathrm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\mathcal{L}(\theta;x,y).$$
+$$\hat{\theta}_{\rm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\cal{L}(\theta;x,y).$$
 
 > 说明: 最大似然选择最支持观测数据的参数. 似然不是参数的概率分布.
 
 ## 样本似然
 
-对独立样本 $\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n}$, **条件似然**为:
+对独立样本 $\cal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n}$, **条件似然**为:
 
-$$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\cal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 - 每一项评价模型对一个观测输出的支持程度;
 - 独立性使联合条件密度分解为乘积;
@@ -87,20 +87,20 @@ $$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 最大似然估计为:
 
-$$\hat{\theta}_{\mathrm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\hat{\theta}_{\rm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 ## 对数似然
 
 对数函数严格递增, 因此最大化似然等价于最大化对数似然:
 
-$$\ell_{n}(\theta)=\log\mathcal{L}_{n}(\theta)=\sum_{i=1}^{n}\log{}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\ell_{n}(\theta)=\log\cal{L}_{n}(\theta)=\sum_{i=1}^{n}\log{}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 取对数有两个作用:
 
 1. 将乘积转化为求和, 便于求导与分批计算;
 2. 避免大量小概率相乘造成数值下溢.
 
-$$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\max_{\theta}\ell_{n}(\theta).$$
+$$\arg\max_{\theta}\cal{L}_{n}(\theta)=\arg\max_{\theta}\ell_{n}(\theta).$$
 
 ## 负对数似然
 
@@ -110,20 +110,20 @@ $$L_{\theta}(x,y)=-\log{}p_{\theta}(y\mid{}x).$$
 
 样本平均负对数似然为:
 
-$$\frac{1}{n}\sum_{i=1}^{n}L_{\theta}(x_{i},y_{i})=-\frac{1}{n}\ell_{n}(\theta).$$
+$$\fr{1}{n}\sum_{i=1}^{n}L_{\theta}(x_{i},y_{i})=-\fr{1}{n}\ell_{n}(\theta).$$
 
 因而:
 
-$$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\min_{\theta}\frac{1}{n}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})].$$
+$$\arg\max_{\theta}\cal{L}_{n}(\theta)=\arg\min_{\theta}\fr{1}{n}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})].$$
 
 ### 概念对照表
 
 | 概念 | 数学形式 | 作用 |
 |---|---|---|
 | 条件分布 | $p_{\theta}(y\mid{}x)$ | 描述输出的随机规律 |
-| 似然 | $\mathcal{L}_{n}(\theta)=\prod_{i}p_{\theta}(y_i\mid{}x_i)$ | 用观测数据比较参数 |
+| 似然 | $\cal{L}_{n}(\theta)=\prod_{i}p_{\theta}(y_i\mid{}x_i)$ | 用观测数据比较参数 |
 | 单样本损失 | $L_{\theta}(x_i,y_i)=-\log{}p_{\theta}(y_i\mid{}x_i)$ | 衡量单个观测的偏离 |
-| 样本目标 | $\frac{1}{n}\sum_{i}L_{\theta}(x_i,y_i)$ | 汇总样本并用于优化 |
+| 样本目标 | $\fr{1}{n}\sum_{i}L_{\theta}(x_i,y_i)$ | 汇总样本并用于优化 |
 
 分布假设不同, 导出的负对数似然损失也不同.
 
@@ -135,7 +135,7 @@ $$Y\mid{}X=x\sim{}N(f_{\theta}(x),\sigma^{2}).$$
 
 条件密度为:
 
-$$p_{\theta}(y\mid{}x)=\frac{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\frac{(y-f_{\theta}(x))^{2}}{2\sigma^{2}}\}.$$
+$$p_{\theta}(y\mid{}x)=\fr{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\fr{(y-f_{\theta}(x))^{2}}{2\sigma^{2}}\}.$$
 
 该假设包含两层含义:
 
@@ -146,7 +146,7 @@ $$p_{\theta}(y\mid{}x)=\frac{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\frac{(y-f_{\theta}
 
 对正态条件密度取负对数:
 
-$$-\log{}p_{\theta}(y\mid{}x)=\frac{1}{2}\log(2\pi\sigma^{2})+\frac{1}{2\sigma^{2}}(y-f_{\theta}(x))^{2}.$$
+$$-\log{}p_{\theta}(y\mid{}x)=\fr{1}{2}\log(2\pi\sigma^{2})+\fr{1}{2\sigma^{2}}(y-f_{\theta}(x))^{2}.$$
 
 若 $\sigma^{2}$ 固定, 则第一项与 $\theta$ 无关, 第二项只是平方误差的正常数倍. 因此:
 
@@ -160,9 +160,9 @@ $$\arg\min_{\theta}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})]=\arg\min_
 
 | 预测均值 $\mu$ | 误差 $y-\mu$ | 平方损失 | 负对数似然 |
 |---|---|---|---|
-| 2.0 | 1.0 | 1.00 | $\frac{1}{2}\log(2\pi)+0.50\approx1.419$ |
-| 2.8 | 0.2 | 0.04 | $\frac{1}{2}\log(2\pi)+0.02\approx0.939$ |
-| 4.5 | -1.5 | 2.25 | $\frac{1}{2}\log(2\pi)+1.125\approx2.044$ |
+| 2.0 | 1.0 | 1.00 | $\fr{1}{2}\log(2\pi)+0.50\approx1.419$ |
+| 2.8 | 0.2 | 0.04 | $\fr{1}{2}\log(2\pi)+0.02\approx0.939$ |
+| 4.5 | -1.5 | 2.25 | $\fr{1}{2}\log(2\pi)+1.125\approx2.044$ |
 
 三种预测的排序在两种准则下完全一致, 因为负对数似然是平方损失的线性变换.
 
@@ -197,10 +197,10 @@ $$L=\begin{cases}-\log{}p_{\theta}(x),&y=1,\\-\log\{1-p_{\theta}(x)\},&y=0.\end{
 
 ## 交叉熵名称来源
 
-设真实分布为 $q=(q_1,\ldots,q_K)$, 模型预测分布为 $p=(p_1,\ldots,p_K)$.
+设真实分布为 $q=(q_1,\ld,q_K)$, 模型预测分布为 $p=(p_1,\ld,p_K)$.
 
-- **熵**: $H(q)=\mathbb{E}_{Y\sim{}q}[-\log{}q_{Y}]=-\sum_{c=1}^{K}q_{c}\log{}q_{c}$
-- **交叉熵**: $H(q,p)=\mathbb{E}_{Y\sim{}q}[-\log{}p_{Y}]=-\sum_{c=1}^{K}q_{c}\log{}p_{c}$
+- **熵**: $H(q)=\bb{E}_{Y\sim{}q}[-\log{}q_{Y}]=-\sum_{c=1}^{K}q_{c}\log{}q_{c}$
+- **交叉熵**: $H(q,p)=\bb{E}_{Y\sim{}q}[-\log{}p_{Y}]=-\sum_{c=1}^{K}q_{c}\log{}p_{c}$
 
 **为什么称为"交叉"**: 平均时使用真实分布 q 作为权重, 却使用预测分布 p 的 $-\log{}p_c$ 衡量信息量; 一个表达式同时涉及两个分布.
 
@@ -213,7 +213,7 @@ $$L=\begin{cases}-\log{}p_{\theta}(x),&y=1,\\-\log\{1-p_{\theta}(x)\},&y=0.\end{
 
 交叉熵满足分解:
 
-$$H(q,p)=H(q)+D_{\mathrm{KL}}(q\|p)\geq{}H(q),$$
+$$H(q,p)=H(q)+D_{\rm{KL}}(q\|p)\geq{}H(q),$$
 
 等号成立当且仅当 p = q. 真实分布 q 固定时, 最小化交叉熵等价于使预测分布逼近 q.
 
@@ -230,9 +230,9 @@ $$H(q,p)=H(q)+D_{\mathrm{KL}}(q\|p)\geq{}H(q),$$
 
 模型对实际观测标签赋予的概率分别为 $0.8,1-0.3=0.7,0.6$. 因而:
 
-$$\mathcal{L}_{3}(\theta)=0.8\times0.7\times0.6=0.336,$$
+$$\cal{L}_{3}(\theta)=0.8\times0.7\times0.6=0.336,$$
 
-$$-\log\mathcal{L}_{3}(\theta)\approx1.090,\quad-\frac{1}{3}\log\mathcal{L}_{3}(\theta)\approx0.363.$$
+$$-\log\cal{L}_{3}(\theta)\approx1.090,\quad-\fr{1}{3}\log\cal{L}_{3}(\theta)\approx0.363.$$
 
 > 说明: 样本平均负对数似然就是这三个样本的平均交叉熵.
 
@@ -253,7 +253,7 @@ $$-\log\mathcal{L}_{3}(\theta)\approx1.090,\quad-\frac{1}{3}\log\mathcal{L}_{3}(
 
 神经网络通常先输出未经归一化的实数分数:
 
-$$z=\boldsymbol{w}^{\mathsf{T}}\boldsymbol{x}+b,\quad{}z\in\mathbb{R}.$$
+$$z=\bs{w}^{\mathsf{T}}\bs{x}+b,\quad{}z\in\bb{R}.$$
 
 这个分数称为 **logit**.
 
@@ -271,7 +271,7 @@ $$z=\boldsymbol{w}^{\mathsf{T}}\boldsymbol{x}+b,\quad{}z\in\mathbb{R}.$$
 
 对二分类问题, 使用 Sigmoid 函数将 logit 转换为概率:
 
-$$p=P(Y=1\mid\boldsymbol{x})=\sigma(z)=\frac{1}{1+\exp(-z)}.$$
+$$p=P(Y=1\mid\bs{x})=\sigma(z)=\fr{1}{1+\exp(-z)}.$$
 
 | logit z | 概率 $\sigma(z)$ | 模型判断 |
 |---|---|---|
@@ -279,13 +279,13 @@ $$p=P(Y=1\mid\boldsymbol{x})=\sigma(z)=\frac{1}{1+\exp(-z)}.$$
 | 0 | 0.500 | 两类倾向相同 |
 | 2 | 0.881 | 倾向于正类 |
 
-Sigmoid 的反函数为 $z=\log\frac{p}{1-p}$, 因此 logit 也称为**对数优势**.
+Sigmoid 的反函数为 $z=\log\fr{p}{1-p}$, 因此 logit 也称为**对数优势**.
 
 ## 多分类模型
 
-设 $Y\in\{1,\ldots,K\}$. 模型输出概率向量:
+设 $Y\in\{1,\ld,K\}$. 模型输出概率向量:
 
-$$p_{\theta}(x)=(p_{\theta,1}(x),\cdots,p_{\theta,K}(x)),\quad\sum_{c=1}^{K}p_{\theta,c}(x)=1.$$
+$$p_{\theta}(x)=(p_{\theta,1}(x),\cd,p_{\theta,K}(x)),\quad\sum_{c=1}^{K}p_{\theta,c}(x)=1.$$
 
 类别分布可写为:
 
@@ -303,23 +303,23 @@ $$L\{y,p_{\theta}(x)\}=-\sum_{c=1}^{K}I(y=c)\log{}p_{\theta,c}(x)=-\log{}p_{\the
 
 ## Softmax
 
-对 K 分类问题, 模型为每个类别输出一个 logit: $\boldsymbol{z}=(z_1,z_2,\cdots,z_K)$.
+对 K 分类问题, 模型为每个类别输出一个 logit: $\bs{z}=(z_1,z_2,\cd,z_K)$.
 
 Softmax 将这些分数转换为类别概率:
 
-$$p_{k}=\frac{\exp(z_{k})}{\sum_{j=1}^{K}\exp(z_{j})},\quad{}k=1,\ldots,K.$$
+$$p_{k}=\fr{\exp(z_{k})}{\sum_{j=1}^{K}\exp(z_{j})},\quad{}k=1,\ld,K.$$
 
 转换后的结果满足 $p_k\geq0,\sum_{k=1}^{K}p_k=1$. Softmax 比较不同类别的分数, 并将它们归一化为一个概率分布.
 
 ### 计算示例
 
-假设三个类别的 logits 为 $\boldsymbol{z}=(2,1,0)$.
+假设三个类别的 logits 为 $\bs{z}=(2,1,0)$.
 
-第一步, 对各分量取指数: $\exp(\boldsymbol{z})=(e^2,e^1,e^0)\approx(7.389,2.718,1)$.
+第一步, 对各分量取指数: $\exp(\bs{z})=(e^2,e^1,e^0)\approx(7.389,2.718,1)$.
 
 第二步, 计算归一化结果:
 
-$$\mathrm{softmax}(\boldsymbol{z})=\frac{(7.389,2.718,1)}{7.389+2.718+1}\approx(0.665,0.245,0.090).$$
+$$\rm{softmax}(\bs{z})=\fr{(7.389,2.718,1)}{7.389+2.718+1}\approx(0.665,0.245,0.090).$$
 
 第一个类别的 logit 最大, 因此其预测概率也最大.
 
@@ -330,7 +330,7 @@ $$\mathrm{softmax}(\boldsymbol{z})=\frac{(7.389,2.718,1)}{7.389+2.718+1}\approx(
 | 损失 | 数学形式 | 主要特点 |
 |---|---|---|
 | 平方损失 | $(y-a)^2$ | 强调较大误差, 对异常值敏感 |
-| 绝对损失 | $\lvert{}y-a\rvert$ | 对异常值更稳健 |
+| 绝对损失 | $\lv{}y-a\rv$ | 对异常值更稳健 |
 | Huber 损失 | 小误差二次, 大误差线性 | 兼顾平滑性与稳健性 |
 | 分位数损失 | $(y-a)[\tau-I(y<{}a)]$ | 学习条件分位数 |
 
@@ -341,7 +341,7 @@ $$\mathrm{softmax}(\boldsymbol{z})=\frac{(7.389,2.718,1)}{7.389+2.718+1}\approx(
 - **交叉熵**: 对概率预测进行评价, 来源于 Bernoulli 或类别分布的负对数似然.
 - **Hinge 损失**: 对 $y\in\{-1,+1\}$ 与判别分数 a, 定义
 
-$$L_{\mathrm{hinge}}(y,a)=\max\{0,1-ya\}.$$
+$$L_{\rm{hinge}}(y,a)=\max\{0,1-ya\}.$$
 
 当 $ya\geq1$ 时损失为零; 否则按间隔不足程度增加.
 
@@ -412,13 +412,13 @@ print(loss.item(), manual.item(), pred.grad)
 输出:`1.0 1.0 tensor([0.6667, -0.6667, 0.6667])`
 
 - 内置损失与手工计算均为 1;
-- 对批量平均平方损失, 梯度为 $\frac{2}{3}(\mathrm{pred}-\mathrm{target})$;
+- 对批量平均平方损失, 梯度为 $\fr{2}{3}(\rm{pred}-\rm{target})$;
 - 梯度为正时应减小预测值, 为负时应增大预测值.
 
 ### 损失输入 (重要约定)
 
-- **二分类**:`BCEWithLogitsLoss` 直接接收一个 logit: $zarrow\mathrm{Sigmoid}arrow$ 二分类交叉熵. 不需要提前对 z 使用 Sigmoid.
-- **多分类**:`CrossEntropyLoss` 直接接收 K 个 logits: $(z_1,\ldots,z_K)arrow$ Softmax 的对数形式 → 多分类交叉熵. 不需要提前对 logits 使用 Softmax.
+- **二分类**:`BCEWithLogitsLoss` 直接接收一个 logit: $zarrow\rm{Sigmoid}arrow$ 二分类交叉熵. 不需要提前对 z 使用 Sigmoid.
+- **多分类**:`CrossEntropyLoss` 直接接收 K 个 logits: $(z_1,\ld,z_K)arrow$ Softmax 的对数形式 → 多分类交叉熵. 不需要提前对 logits 使用 Softmax.
 
 ### 二分类损失
 
@@ -470,7 +470,7 @@ loss = loss_i.mean()
 loss.backward()
 ```
 
-输入形状为 $(B,K)$; 类别索引形状为 $(B)$, 取值为 $0,\ldots,K-1$. 直接输入 logits, 不应预先调用 Softmax.
+输入形状为 $(B,K)$; 类别索引形状为 $(B)$, 取值为 $0,\ld,K-1$. 直接输入 logits, 不应预先调用 Softmax.
 
 ```python
 prob = torch.softmax(logits.detach(), dim=1)
@@ -522,7 +522,7 @@ loss.backward()
 
 单样本损失只评价一个观测: $L(y_i,f(x_i))$. 为评价模型在整个训练集上的表现, 对全部单样本损失取平均:
 
-$$\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
+$$\fr{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
 
 | 层次 | 回答的问题 |
 |---|---|
@@ -531,9 +531,9 @@ $$\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
 
 ## 经验风险
 
-**定义 3 (经验风险) **: 对样本 $\mathcal{D}_{n}=\{(x_i,y_i)\}_{i=1}^n$, 候选函数 f 与损失 L, 经验风险定义为
+**定义 3 (经验风险) **: 对样本 $\cal{D}_{n}=\{(x_i,y_i)\}_{i=1}^n$, 候选函数 f 与损失 L, 经验风险定义为
 
-$$R_{\mathrm{emp}}(f;\mathcal{D}_{n})=\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
+$$R_{\rm{emp}}(f;\cal{D}_{n})=\fr{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
 
 - 经验风险由有限训练样本计算;
 - 损失函数决定"误差"的含义;
@@ -541,13 +541,13 @@ $$R_{\mathrm{emp}}(f;\mathcal{D}_{n})=\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i}))
 
 ## 经验风险最小化
 
-给定模型空间 $\mathcal{F}$ 与损失函数 L, 经验风险最小化为:
+给定模型空间 $\cal{F}$ 与损失函数 L, 经验风险最小化为:
 
-$$\hat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f)=\arg\min_{f\in\mathcal{F}}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
+$$\hat{f}\in\arg\min_{f\in\cal{F}}R_{\rm{emp}}(f)=\arg\min_{f\in\cal{F}}\fr{1}{n}\sum_{i=1}^{n}L(y_{i},f(x_{i})).$$
 
-对参数化模型 $\mathcal{F}=\{f_\theta:\theta\in\Theta\}$:
+对参数化模型 $\cal{F}=\{f_\theta:\theta\in\Theta\}$:
 
-$$\hat{\theta}\in\arg\min_{\theta\in\Theta}\frac{1}{n}\sum_{i=1}^{n}L(y_{i},f_{\theta}(x_{i})).$$
+$$\hat{\theta}\in\arg\min_{\theta\in\Theta}\fr{1}{n}\sum_{i=1}^{n}L(y_{i},f_{\theta}(x_{i})).$$
 
 最大似然是经验风险最小化的特例, 此时 $L=-\log{}p_\theta$.
 
@@ -559,9 +559,9 @@ $$f_{\theta}(x)=\beta_{0}+\sum_{j=1}^{p}\beta_{j}x^{(j)},$$
 
 取平方损失 $L(y,a)=(y-a)^2$, 经验风险为:
 
-$$R_{\mathrm{emp}}(\theta)=\frac{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^{p}\beta_{j}x_{i}^{(j)})^{2}.$$
+$$R_{\rm{emp}}(\theta)=\fr{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^{p}\beta_{j}x_{i}^{(j)})^{2}.$$
 
-因此 $\hat{\theta}\in\arg\min_{\theta}R_{\mathrm{emp}}(\theta)$ 就是**最小二乘估计**.
+因此 $\hat{\theta}\in\arg\min_{\theta}R_{\rm{emp}}(\theta)$ 就是**最小二乘估计**.
 
 ## 训练风险的局限
 
@@ -585,4 +585,4 @@ $$R_{\mathrm{emp}}(\theta)=\frac{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^
 
 **核心关系**:
 
-$$p_{\theta}(y\mid{}x)\Longrightarrow\mathcal{L}_{n}(\theta)\Longrightarrow-\frac{1}{n}\log\mathcal{L}_{n}(\theta)\Longrightarrow{}R_{\mathrm{emp}}(\theta).$$
+$$p_{\theta}(y\mid{}x)\Longrightarrow\cal{L}_{n}(\theta)\Longrightarrow-\fr{1}{n}\log\cal{L}_{n}(\theta)\Longrightarrow{}R_{\rm{emp}}(\theta).$$
