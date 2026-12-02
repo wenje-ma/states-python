@@ -168,7 +168,7 @@ $$\Pr(A_{1}\mid{}B)=\frac{3}{5}.$$
 
 一般地, 对 K 个互不相交的事件 $A_1,\ldots,A_K$ 且它们组成全事件 $\Omega$, 对某一事件 B:
 
-$$\Pr(A_{1}\mid{}B)=\Pr(A_{1})\Pr(B\mid{}A_{1})/\sum_{k=1}^{K}\Pr(A_{k})\Pr(B\mid{}A_{k})..$$
+$$\Pr(A_{1}\mid{}B)=\Pr(A_{1})\Pr(B\mid{}A_{1})\left/\sum_{k=1}^{K}\Pr(A_{k})\Pr(B\mid{}A_{k}).\right.$$
 
 该公式由英格兰数学家托马斯·Bayes (Thomas Bayes, 1702-1761) 提出, 因此叫**Bayes 公式**.
 
@@ -278,7 +278,7 @@ for i in range(3):
         ax[i, j].legend(fontsize=5)
 
 ax[2, 1].set_xlabel('$x$', fontsize=16)
-ax[1, 0].set_ylabel('$pdf(x)$', fontsize=16)
+ax[1, 0].set_ylabel('$pdf\left(x\right)$', fontsize=16)
 plt.savefig('fig_normal_pdf.jpg', dpi=500)
 plt.show()
 ```
@@ -311,22 +311,22 @@ x = np.arange(-4, 4, 0.01)
 # cdf
 plt.subplot(2, 2, 1)
 plt.plot(x, stats.norm.cdf(x))
-plt.title('cdf of $N(0,1): \Phi(x)$')
+plt.title('cdf of $N\left(0,1\right): \Phi\left(x\right)$')
 
 # pdf
 plt.subplot(2, 2, 2)
 plt.plot(x, stats.norm.pdf(x))
-plt.title('pdf of $N(0,1): \phi(x)$')
+plt.title('pdf of $N\left(0,1\right): \phi\left(x\right)$')
 
 # 生存函数 sf
 plt.subplot(2, 2, 3)
 plt.plot(x, stats.norm.sf(x))
-plt.title('sf of $N(0,1): 1-\Phi(x)$')
+plt.title('sf of $N\left(0,1\right): 1-\Phi\left(x\right)$')
 
 # 逆累积分布函数 ppf
 plt.subplot(2, 2, 4)
 plt.plot(x, stats.norm.ppf(x))
-plt.title('ppf of $N(0,1): \Phi^{-1}(x)$')
+plt.title('ppf of $N\left(0,1\right): \Phi^{-1}\left(x\right)$')
 plt.savefig('figs_normal.jpg', dpi=500)
 plt.show()
 ```
