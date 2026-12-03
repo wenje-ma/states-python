@@ -23,7 +23,7 @@
 
 **定义 1 (神经元) **: 神经元是神经网络的基本计算单元: 接收输入, 计算加权和, 再经输出变换产生结果.
 
-对输入向量 $x=(x^{(1)},\cd,x^{(p)})^{\top}$:
+对输入向量 $x=(x^{(1)},\cdots,x^{(p)})^{\top}$:
 
 $$z=\sum_{j=1}^{p}w_{j}x^{(j)}+b=w^{\top}x+b,\quad{}h=\psi(z).$$
 
@@ -35,7 +35,7 @@ $$z=\sum_{j=1}^{p}w_{j}x^{(j)}+b=w^{\top}x+b,\quad{}h=\psi(z).$$
 
 | 层 | 作用 | 本讲中的形式 |
 |---|---|---|
-| 输入层 | 接收样本特征 | $x=(x^{(1)},\ld,x^{(p)})^{\top}$ |
+| 输入层 | 接收样本特征 | $x=(x^{(1)},\ldots,x^{(p)})^{\top}$ |
 | 隐藏层 | 学习中间表示 | 无 |
 | 输出层 | 产生模型预测 | $\hat{y}=\psi(w^{\top}x+b)$ |
 
@@ -47,13 +47,13 @@ $$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\hat{y}=\psi(z).$$
 
 ## 矩阵形式
 
-对 n 个样本组成的设计矩阵 $X\in\bb{R}^{n\times{}p}$, 批量线性打分为:
+对 n 个样本组成的设计矩阵 $X\in\mathbb{R}^{n\times{}p}$, 批量线性打分为:
 
-$$z=Xw+b\mathbf{1}_{n}\in\bb{R}^{n}.$$
+$$z=Xw+b\mathbf{1}_{n}\in\mathbb{R}^{n}.$$
 
 多输出情形写成:
 
-$$Z=XW+\mathbf{1}_{n}b^{\top},\quad{}W\in\bb{R}^{p\times{}q},\quad{}b\in\bb{R}^{q}.$$
+$$Z=XW+\mathbf{1}_{n}b^{\top},\quad{}W\in\mathbb{R}^{p\times{}q},\quad{}b\in\mathbb{R}^{q}.$$
 
 第一维是样本轴, 第二维是输出轴.
 
@@ -84,7 +84,7 @@ $$w^{\top}x+b=0.$$
 
 ## 从经验风险到参数更新
 
-第 2 讲已经把训练写成 $\min_{\theta}R_{\rm{emp}}(\theta)$.
+第 2 讲已经把训练写成 $\min_{\theta}R_{\mathrm{emp}}(\theta)$.
 
 一阶近似给出:
 
@@ -92,7 +92,7 @@ $$R(\theta+\Delta\theta)\approx{}R(\theta)+\nabla{}R(\theta)^{\top}\Delta\theta.
 
 因此负梯度是局部下降方向:
 
-$$\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\rm{emp}}(\theta^{(t)})$$
+$$\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$$
 
 - $\eta$ 学习率, 控制更新步长;
 - $t$ 迭代次数;
@@ -114,9 +114,9 @@ $$\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\rm{emp}}(\theta^{(t)})$$
 
 ## 线性层梯度
 
-对批量线性打分 $z=Xw+b\mathbf{1}$, 设 $\delta=\fr{\pa{}R}{\pa{}z}$, 参数梯度统一写成:
+对批量线性打分 $z=Xw+b\mathbf{1}$, 设 $\delta=\frac{\partial{}R}{\partial{}z}$, 参数梯度统一写成:
 
-$$\nabla_{w}R=\fr{1}{n}X^{\top}\delta,\quad\fr{\pa{}R}{\pa{}b}=\fr{1}{n}\mathbf{1}^{\top}\delta.$$
+$$\nabla_{w}R=\frac{1}{n}X^{\top}\delta,\quad\frac{\partial{}R}{\partial{}b}=\frac{1}{n}\mathbf{1}^{\top}\delta.$$
 
 | 损失接口 | 输出误差信号 $\delta$ |
 |---|---|
@@ -130,9 +130,9 @@ $$\nabla_{w}R=\fr{1}{n}X^{\top}\delta,\quad\fr{\pa{}R}{\pa{}b}=\fr{1}{n}\mathbf{
 给定训练集, 初值 $\theta^{(0)}$, 学习率 $\eta$ 和最大迭代次数 T:
 
 1. 使用全部训练样本计算预测;
-2. 计算经验风险 $R_{\rm{emp}}(\theta^{(t)})$;
-3. 计算完整梯度 $\nabla{}R_{\rm{emp}}(\theta^{(t)})$;
-4. 更新参数 $\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\rm{emp}}(\theta^{(t)})$;
+2. 计算经验风险 $R_{\mathrm{emp}}(\theta^{(t)})$;
+3. 计算完整梯度 $\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$;
+4. 更新参数 $\theta^{(t+1)}=\theta^{(t)}-\eta\nabla{}R_{\mathrm{emp}}(\theta^{(t)})$;
 5. 达到停止条件时结束, 否则继续迭代.
 
 常用停止条件包括: 达到最大迭代次数, 梯度足够小或风险变化足够小.
@@ -273,7 +273,7 @@ print("test mean:", np.round(X_eval.mean(0)[:3], 3))
 
 三种实现都使用:
 
-$$p_{i}=\sigma(x_{i}^{\top}w+b),\quad\min_{w,b}\fr{1}{n}\sum_{i=1}^{n}[-y_{i}\log{}p_{i}-(1-y_{i})\log(1-p_{i})]+\fr{\lambda}{2}\lV{}w\rV_{2}^{2}.$$
+$$p_{i}=\sigma(x_{i}^{\top}w+b),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^{n}[-y_{i}\log{}p_{i}-(1-y_{i})\log(1-p_{i})]+\frac{\lambda}{2}\lVert{}w\rVert_{2}^{2}.$$
 
 **比较重点**: 函数形式与目标完全相同; 只改变梯度怎样获得, 参数怎样更新.
 
@@ -387,7 +387,7 @@ objective 含交叉熵与 $L_2$ 惩罚; 梯度长度衡量参数是否接近稳�
 | Newton 法 | 2.804 | -1.975 | 1.685 | -1.377 |
 | 手写梯度下降 | 2.803 | -1.975 | 1.685 | -1.377 |
 
-$$\cos(w_{\rm{logit}},w_{\rm{net}})=1.000000,\quad\max_{i}\lv{}p_{i}^{\rm{logit}}-p_{i}^{\rm{net}}\rv=9.5\times10^{-5}.$$
+$$\cos(w_{\mathrm{logit}},w_{\mathrm{net}})=1.000000,\quad\max_{i}\lvert{}p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}\rvert=9.5\times10^{-5}.$$
 
 优化路径不同, 但参数方向和测试概率几乎完全一致.
 
@@ -444,7 +444,7 @@ with torch.no_grad():
         parameter.grad.zero_()
 ```
 
-**对应关系**: parameter ↔ $\theta$, parameter.grad ↔ $\nabla{}R_{\rm{emp}}(\theta)$.`torch.no_grad()` 表示参数更新本身不参与梯度计算.
+**对应关系**: parameter ↔ $\theta$, parameter.grad ↔ $\nabla{}R_{\mathrm{emp}}(\theta)$.`torch.no_grad()` 表示参数更新本身不参与梯度计算.
 
 ## 课堂练习
 

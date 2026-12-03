@@ -42,7 +42,7 @@
 
 含 $p$ 个特征的实例可写为列向量:
 
-$$x=(x^{(1)}\quad{}x^{(2)}\quad\cd\quad{}x^{(p)})^{\top}\in\bb{R}^{p}.$$
+$$x=(x^{(1)}\quad{}x^{(2)}\quad\cdots\quad{}x^{(p)})^{\top}\in\mathbb{R}^{p}.$$
 
 其中 $x^{(j)}$ 表示第 $j$ 个特征; 括号上标表示特征维度, 不是幂.
 
@@ -54,7 +54,7 @@ $$x=(x^{(1)}\quad{}x^{(2)}\quad\cd\quad{}x^{(p)})^{\top}\in\bb{R}^{p}.$$
 
 $n$ 个实例, 每个实例含 $p$ 个特征时, 设计矩阵为:
 
-$$X=\begin{bmatrix}x_{1}^{\top}\\x_{2}^{\top}\\\vdots\\x_{n}^{\top}\end{bmatrix}=\begin{bmatrix}x_{1}^{(1)}&\cd&x_{1}^{(p)}\\\vdots&\ddots&\vdots\\x_{n}^{(1)}&\cd&x_{n}^{(p)}\end{bmatrix}\in\bb{R}^{n\times{}p}.$$
+$$X=\begin{bmatrix}x_{1}^{\top}\\x_{2}^{\top}\\\vdots\\x_{n}^{\top}\end{bmatrix}=\begin{bmatrix}x_{1}^{(1)}&\cdots&x_{1}^{(p)}\\\vdots&\ddots&\vdots\\x_{n}^{(1)}&\cdots&x_{n}^{(p)}\end{bmatrix}\in\mathbb{R}^{n\times{}p}.$$
 
 - 第 $i$ 行 $x_i^{\top}$: 第 $i$ 个实例;
 - 第 $j$ 列: 第 $j$ 个特征的全部观测值;
@@ -62,7 +62,7 @@ $$X=\begin{bmatrix}x_{1}^{\top}\\x_{2}^{\top}\\\vdots\\x_{n}^{\top}\end{bmatrix}
 
 ### 实例轴与特征轴
 
-对 $X\in\bb{R}^{n\times{}p}$:[图: 标注"$n$ (实例轴)"与"$p$ (特征轴)"相乘的示意]
+对 $X\in\mathbb{R}^{n\times{}p}$:[图: 标注"$n$ (实例轴)"与"$p$ (特征轴)"相乘的示意]
 
 - **按行观察**: 得到一个实例; 可逐样本输入模型; 行置换通常不改变数据集含义.
 - **按列观察**: 得到一个变量; 各列可有不同单位与类型; 列置换必须同步修改特征含义.
@@ -73,29 +73,29 @@ $$X=\begin{bmatrix}x_{1}^{\top}\\x_{2}^{\top}\\\vdots\\x_{n}^{\top}\end{bmatrix}
 
 **定义 4 (张量表示) **: 张量是具有一个或多个坐标轴的数值数组. $d$ 阶张量可写为:
 
-$$\cal{X}\in\bb{R}^{n_{1}\times{}n_{2}\times\cd\times{}n_{d}},$$
+$$\mathcal{X}\in\mathbb{R}^{n_{1}\times{}n_{2}\times\cdots\times{}n_{d}},$$
 
 其中 $n_j$ 对应一个具有明确含义的坐标轴.
 
 | 阶数 | 数学形式 | 典型含义 |
 |---|---|---|
 | 0阶 | 标量 $a$ | 一个数值 |
-| 1阶 | 向量 $x\in\bb{R}^{p}$ | 一个实例的特征 |
-| 2阶 | 矩阵 $X\in\bb{R}^{n\times{}p}$ | 一组实例 |
-| $d$ 阶 | 张量 $\cal{X}\in\bb{R}^{n_1\times\cd\times{}n_d}$ | 多轴结构化数据 |
+| 1阶 | 向量 $x\in\mathbb{R}^{p}$ | 一个实例的特征 |
+| 2阶 | 矩阵 $X\in\mathbb{R}^{n\times{}p}$ | 一组实例 |
+| $d$ 阶 | 张量 $\mathcal{X}\in\mathbb{R}^{n_1\times\cdots\times{}n_d}$ | 多轴结构化数据 |
 
 ### 张量的阶
 
-- **一阶张量**: $x\in\bb{R}^{d}$ ([图: 垂直排列的灰度色块序列, 标注上下方向]), 例: 特征向量.
+- **一阶张量**: $x\in\mathbb{R}^{d}$ ([图: 垂直排列的灰度色块序列, 标注上下方向]), 例: 特征向量.
 - **二阶张量** ([图: H×W 的二维灰度网格]), 例: 灰度图像矩阵.
-- **三阶张量** ([图: H×W×C=3 的 RGB 三层通道网格]), 例: RGB 彩色图像 $T\in\bb{R}^{H\times{}W\times3}$.
+- **三阶张量** ([图: H×W×C=3 的 RGB 三层通道网格]), 例: RGB 彩色图像 $T\in\mathbb{R}^{H\times{}W\times3}$.
 
 ### 图像通道
 
 **定义 5 (通道) **: 通道轴索引同一位置的信息类型, 长度记为 $C$.
 
 - 灰度图像通常 $C=1$; RGB 图像 $C=3$;
-- $\cal{X}[:,h,w]$ 取位置 $(h,w)$ 的全部通道; 冒号 ":" 表示该轴的全部索引;
+- $\mathcal{X}[:,h,w]$ 取位置 $(h,w)$ 的全部通道; 冒号 ":" 表示该轴的全部索引;
 - 深层通道表示学习到的特征图.
 - [图: 红色矩阵 (5×4 网格, 第二行第二列填充红色), 绿色矩阵 (4×4 网格, 第三行第三列填充绿色), 蓝色矩阵 (4×4 网格, 第三行第三列填充蓝色), 说明红, 绿, 蓝三个 $H\times{}W$ 矩阵分别存储]
 
@@ -103,15 +103,15 @@ $$\cal{X}\in\bb{R}^{n_{1}\times{}n_{2}\times\cd\times{}n_{d}},$$
 
 **定义 6 (批量) **: 将 $B$ 个同形实例沿新轴堆叠, 得到批量张量; $B$ 为批量大小.
 
-[图: 纵向堆叠的实例 $\cal{X}_1,\cal{X}_2,\dots,\cal{X}_B$, 左侧标注 $B$]
+[图: 纵向堆叠的实例 $\mathcal{X}_1,\mathcal{X}_2,\dots,\mathcal{X}_B$, 左侧标注 $B$]
 
 以彩色图像为例:
 
-$$\cal{X}_{b}\in\bb{R}^{C\times{}H\times{}W},\quad{}b=1,\ld,B,$$
+$$\mathcal{X}_{b}\in\mathbb{R}^{C\times{}H\times{}W},\quad{}b=1,\ldots,B,$$
 
-$$\mathbf{X}=\rm{stack}_{b=1}^{B}\cal{X}_{b}\in\bb{R}^{B\times{}C\times{}H\times{}W}.$$
+$$\mathbf{X}=\mathrm{stack}_{b=1}^{B}\mathcal{X}_{b}\in\mathbb{R}^{B\times{}C\times{}H\times{}W}.$$
 
-- $\mathbf{X}[b,:,:,:]=\cal{X}_{b}$: 取出第 $b$ 个实例;
+- $\mathbf{X}[b,:,:,:]=\mathcal{X}_{b}$: 取出第 $b$ 个实例;
 - 通常 $B<{}n$; 小批量只含部分数据;
 - 变长序列常用填充与掩码统一.
 
@@ -144,7 +144,7 @@ $$\mathbf{X}=\rm{stack}_{b=1}^{B}\cal{X}_{b}\in\bb{R}^{B\times{}C\times{}H\times
 
 ## 结构化输入与输出
 
-监督学习数据常记为 $\cal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n}$. $x_i$ 和 $y_i$ 可为标量, 向量或更复杂的结构:
+监督学习数据常记为 $\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n}$. $x_i$ 和 $y_i$ 可为标量, 向量或更复杂的结构:
 
 | 任务 | 输入 $x_i$ | 输出 $y_i$ |
 |---|---|---|
@@ -311,7 +311,7 @@ $$X\longrightarrow{}x_{i},\quad{}Y\longrightarrow{}y_{i}.$$
 
 **假设 1 (独立同分布抽样) **: 训练样本与未来样本来自同一未知分布 $P$, 且训练样本相互独立:
 
-$$(X_{i},Y_{i})\stackrel{\rm{i.i.d.}}{\sim}P(X,Y),\quad{}i=1,\ld,n.$$
+$$(X_{i},Y_{i})\stackrel{\mathrm{i.i.d.}}{\sim}P(X,Y),\quad{}i=1,\ldots,n.$$
 
 该假设使训练数据中的规律有可能推广到未来数据.
 
@@ -344,7 +344,7 @@ $$(X_{i},Y_{i})\stackrel{\rm{i.i.d.}}{\sim}P(X,Y),\quad{}i=1,\ld,n.$$
 
 ## 无监督学习任务
 
-无监督学习只观测输入 $\cal{D}_{n}=\{x_{1},x_{2},\ld,x_{n}\}$, 不使用预先给定的输出标签.
+无监督学习只观测输入 $\mathcal{D}_{n}=\{x_{1},x_{2},\ldots,x_{n}\}$, 不使用预先给定的输出标签.
 
 - **聚类**: 识别数据中的类别或群体;
 - **降维**: 用低维表示保留主要变化;
@@ -392,7 +392,7 @@ $$S_{t}\longrightarrow{}A_{t}\longrightarrow(R_{t+1},S_{t+1}).$$
 ## 条件分布与决策函数
 
 - **条件分布的观点**: $P(Y\mid{}X=x)$ 描述给定输入后输出的可能结果及其概率, 可描述预测不确定性.
-- **决策函数的观点**: $f:\cal{X}arrow\cal{A}$ 将输入映射为数值, 类别, 排序或结构化对象, 强调最终预测或决策.
+- **决策函数的观点**: $f:\mathcal{X}arrow\mathcal{A}$ 将输入映射为数值, 类别, 排序或结构化对象, 强调最终预测或决策.
 
 > 说明: 两种表述并不矛盾; 决策函数通常可由条件分布导出.
 
@@ -401,7 +401,7 @@ $$S_{t}\longrightarrow{}A_{t}\longrightarrow(R_{t+1},S_{t+1}).$$
 - **生成式建模**: 学习联合分布 $P(X,Y)$ 或数据生成机制, 再得到所需的条件关系.
 - **判别式建模**: 直接学习条件分布 $P(Y\mid{}X)$ 或决策函数 $f(X)$.
 
-$$P(Y\mid{}X)=\fr{P(Y)P(X\mid{}Y)}{P(X)}.$$
+$$P(Y\mid{}X)=\frac{P(Y)P(X\mid{}Y)}{P(X)}.$$
 
 > 说明: 判别式建模更直接地服务预测; 生成式建模适合描述生成机制, 隐变量或数据分布.
 
@@ -409,25 +409,25 @@ $$P(Y\mid{}X)=\fr{P(Y)P(X\mid{}Y)}{P(X)}.$$
 
 **定义 9 (模型空间) **: 模型空间, 也称假设空间, 是允许考虑的候选模型集合. 参数化模型常写为:
 
-$$\cal{F}=\{f_{\theta}:\theta\in\Theta\},$$
+$$\mathcal{F}=\{f_{\theta}:\theta\in\Theta\},$$
 
 其中 $\Theta$ 是参数空间.
 
-- $\cal{F}$ 给出可选的函数或概率分布;
+- $\mathcal{F}$ 给出可选的函数或概率分布;
 - $\theta$ 确定其中一个具体模型;
 - 模型结构体现对数据规律的预先假设, 即**归纳偏置**.
 
-学习过程即根据数据从 $\cal{F}$ 中选择模型.
+学习过程即根据数据从 $\mathcal{F}$ 中选择模型.
 
 ## 多层复合函数
 
 深度模型通常可写为:
 
-$$f_{\theta}(x)=(f_{L}\circ{}f_{L-1}\circ\cd\circ{}f_{1})(x).$$
+$$f_{\theta}(x)=(f_{L}\circ{}f_{L-1}\circ\cdots\circ{}f_{1})(x).$$
 
 定义逐层表示:
 
-$$z^{(1)}=f_{1}(x),\quad{}z^{(2)}=f_{2}(z^{(1)}),\quad\cd,\quad{}z^{(L)}=f_{L}(z^{(L-1)}).$$
+$$z^{(1)}=f_{1}(x),\quad{}z^{(2)}=f_{2}(z^{(1)}),\quad\cdots,\quad{}z^{(L)}=f_{L}(z^{(L-1)}).$$
 
 最终输出为 $f_{\theta}(x)=z^{(L)}$. 多层结构以逐层表示组织复杂关系, 并适配图像, 序列等数据结构.
 
