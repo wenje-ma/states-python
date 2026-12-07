@@ -13,7 +13,7 @@
 
 **定义 1 (期望风险) **: 设 $(X,Y)\sim{}P$. 对函数 $f:\mathcal{X}\to\mathcal{A}$, 定义
 
-$$R_{\mathrm{exp}}(f)=\mathbb{E}[L\{Y,f(X)\}]=\int{}L\{y,f(x)\}\,\mathrm{d}P(x,y).$$
+$$R_{\mathrm{exp}}(f)=\mathbb{E}[L\{Y,f(X)\}]=\int{}L\{y,f(x)\}\,dP(x,y).$$
 
 它衡量模型在未来同分布样本上的平均损失.
 
@@ -149,7 +149,7 @@ $$\min_{f\in\mathcal{F}}\{R_{\mathrm{emp}}(f)+\lambda\Omega(f)\}.$$
 |---|---|---|
 | $\ell_2$ 惩罚 | $\lVert\theta\rVert_2^2=\sum_j\theta_j^2$ | 连续压缩参数, 抑制过大的系数 |
 | $\ell_1$ 惩罚 | $\lVert\theta\rVert_1=\sum_j\lvert\theta_j\rvert$ | 产生稀疏参数, 可用于变量选择 |
-| 平滑惩罚 | $\int\{f''(t)\}^2\,\mathrm{d}t$ | 抑制函数的剧烈弯曲 |
+| 平滑惩罚 | $\int\{f''(t)\}^2\,dt$ | 抑制函数的剧烈弯曲 |
 
 $\lambda$ 越大, 对低复杂度模型的偏好越强.
 

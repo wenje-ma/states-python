@@ -54,7 +54,7 @@ $p_{\theta}(y\mid{}x)$ 可表示概率质量函数或概率密度函数.
 - **离散输出**: $p_{\theta}(y\mid{}x)=P_{\theta}(Y=y\mid{}X=x)$, 可直接解释为概率;
 - **连续输出**: $p_{\theta}(y\mid{}x)$ 是密度, 区间概率由积分得到:
 
-$$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,\mathrm{d}y.$$
+$$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,dy.$$
 
 > 说明: 连续变量在单点上的概率为零. 似然使用观测点处的密度值, 而不是"该点发生的概率".
 
