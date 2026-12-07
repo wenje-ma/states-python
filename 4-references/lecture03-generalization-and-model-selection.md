@@ -211,11 +211,11 @@ $$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
 
 ## 偏差-方差分解
 
-设 $Y=f_{0}(X)+\varepsilon,\quad\mathbb{E}(\varepsilon\mid{}X)=0,\quad\mathrm{Var}(\varepsilon\mid{}X)=\sigma^{2}.$
+设 $Y=f_{0}(X)+\varepsilon,\quad\mathbb{E}(\varepsilon\mid{}X)=0,\quad\operatorname{Var}(\varepsilon\mid{}X)=\sigma^{2}.$
 
 对固定输入 x, 平方预测误差可分解为:
 
-$$\mathbb{E}[(Y-\hat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\hat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\mathrm{Var}_{\mathcal{D}}\{\hat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
+$$\mathbb{E}[(Y-\hat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\hat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\operatorname{Var}_{\mathcal{D}}\{\hat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
 
 ### 偏差与方差
 
