@@ -36,7 +36,7 @@ $$R_{\mathrm{emp}}(f;\mathcal{D}_{n})=\frac{1}{n}\sum_{i=1}^{n}L\{y_{i},f(x_{i})
 
 $$G(f;\mathcal{D}_{n})=R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n}).$$
 
-泛化分析通常控制其绝对值: $\lvert{}R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n})\rvert$.
+泛化分析通常控制其绝对值: $|R_{\mathrm{exp}}(f)-R_{\mathrm{emp}}(f;\mathcal{D}_{n})|$.
 
 > 说明: 小训练误差不等于小期望风险; 二者差距仍需控制.
 
@@ -58,11 +58,11 @@ $$R_{\mathrm{emp}}(f)=\frac{1}{n}\sum_{i=1}^{n}Z_{i},\quad\mathbb{E}(Z_{i})=R_{\
 
 **定理 3 (Hoeffding 不等式) **: 若样本独立同分布, f 固定, 且损失落在 [0,1], 则
 
-$$\Pr(\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert>\varepsilon)\leq2\exp(-2n\varepsilon^{2}).$$
+$$\Pr(|R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)|>\epsilon)\leq2\exp(-2n\epsilon^{2}).$$
 
 令右侧等于 $\delta$, 可得: 以概率至少 $1-\delta$,
 
-$$\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert\leq\sqrt{\frac{\log(2/\delta)}{2n}}.$$
+$$|R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)|\leq\sqrt{\frac{\log(2/\delta)}{2n}}.$$
 
 样本量增大时, 固定函数的经验风险以 $n^{-1/2}$ 的量级趋于稳定.
 
@@ -97,15 +97,15 @@ $$Z_{i}=L\{Y_{i},\hat{f}_{\mathcal{D}_n}(X_{i})\}$$
 
 当 $\mathcal{F}$ 为有限函数类时, 对每个候选函数应用 Hoeffding 不等式, 再取并集界:
 
-$$\Pr\{\sup_{f\in\mathcal{F}}\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert>\varepsilon\}\leq\sum_{f\in\mathcal{F}}\Pr\{\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert>\varepsilon\}\leq2\lvert\mathcal{F}\rvert{}e^{-2n\varepsilon^{2}}.$$
+$$\Pr\{\sup_{f\in\mathcal{F}}|R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)|>\epsilon\}\leq\sum_{f\in\mathcal{F}}\Pr\{|R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)|>\epsilon\}\leq2|\mathcal{F}|e^{-2n\epsilon^{2}}.$$
 
-令 $2\lvert\mathcal{F}\rvert{}e^{-2n\varepsilon^2}=\delta$, 得到
+令 $2|\mathcal{F}|e^{-2n\epsilon^2}=\delta$, 得到
 
-$$\varepsilon=\sqrt{\frac{\log(2\lvert\mathcal{F}\rvert/\delta)}{2n}}.$$
+$$\epsilon=\sqrt{\frac{\log(2|\mathcal{F}|/\delta)}{2n}}.$$
 
 **定理 4 (有限函数类的一致泛化界) **: 设 $\mathcal{F}$ 为有限函数类, 且所有损失均落在 [0,1]. 则以概率至少 $1-\delta$,
 
-$$\sup_{f\in\mathcal{F}}\lvert{}R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)\rvert\leq\sqrt{\frac{\log(2\lvert\mathcal{F}\rvert/\delta)}{2n}}.$$
+$$\sup_{f\in\mathcal{F}}|R_{\mathrm{emp}}(f)-R_{\mathrm{exp}}(f)|\leq\sqrt{\frac{\log(2|\mathcal{F}|/\delta)}{2n}}.$$
 
 **解决的问题**: 一致界同时控制全部候选函数, 因此允许算法再根据数据选择 $\hat{f}_{\mathcal{D}_n}\in\mathcal{F}$.
 
@@ -117,21 +117,21 @@ $$\hat{f}\in\arg\min_{f\in\mathcal{F}}R_{\mathrm{emp}}(f),\quad{}f_{\mathcal{F}}
 
 在一致界成立的事件上:
 
-$$R_{\mathrm{exp}}(\hat{f})\leq{}R_{\mathrm{emp}}(\hat{f})+\varepsilon\quad(\text{一致界})$$
+$$R_{\mathrm{exp}}(\hat{f})\leq{}R_{\mathrm{emp}}(\hat{f})+\epsilon\quad(\text{一致界})$$
 
-$$\leq{}R_{\mathrm{emp}}(f_{\mathcal{F}}^{*})+\varepsilon\quad(\text{ERM})$$
+$$\leq{}R_{\mathrm{emp}}(f_{\mathcal{F}}^{*})+\epsilon\quad(\text{ERM})$$
 
-$$\leq{}R_{\mathrm{exp}}(f_{\mathcal{F}}^{*})+2\varepsilon\quad(\text{一致界}).$$
+$$\leq{}R_{\mathrm{exp}}(f_{\mathcal{F}}^{*})+2\epsilon\quad(\text{一致界}).$$
 
 ## 复杂度的作用
 
-泛化界包含三个因素: $\sqrt{\frac{\log(2\lvert\mathcal{F}\rvert/\delta)}{2n}}$
+泛化界包含三个因素: $\sqrt{\frac{\log(2|\mathcal{F}|/\delta)}{2n}}$
 
 - 样本量 n 越大, 经验风险越接近期望风险;
-- 函数类 $\lvert\mathcal{F}\rvert$ 越大, 同时控制所有候选函数越困难;
+- 函数类 $|\mathcal{F}|$ 越大, 同时控制所有候选函数越困难;
 - 置信度 $1-\delta$ 要求越高, 上界越宽.
 
-对无限函数类, $\lvert\mathcal{F}\rvert$ 被 VC 维, Rademacher 复杂度等容量指标替代.
+对无限函数类, $|\mathcal{F}|$ 被 VC 维, Rademacher 复杂度等容量指标替代.
 
 ## 正则化视角
 
@@ -147,8 +147,8 @@ $$\min_{f\in\mathcal{F}}\{R_{\mathrm{emp}}(f)+\lambda\Omega(f)\}.$$
 
 | 类型 | 惩罚项 $\Omega$ | 主要作用 |
 |---|---|---|
-| $\ell_2$ 惩罚 | $\lVert\theta\rVert_2^2=\sum_j\theta_j^2$ | 连续压缩参数, 抑制过大的系数 |
-| $\ell_1$ 惩罚 | $\lVert\theta\rVert_1=\sum_j\lvert\theta_j\rvert$ | 产生稀疏参数, 可用于变量选择 |
+| $\ell_2$ 惩罚 | $\|\theta\|_2^2=\sum_j\theta_j^2$ | 连续压缩参数, 抑制过大的系数 |
+| $\ell_1$ 惩罚 | $\|\theta\|_1=\sum_j|\theta_j|$ | 产生稀疏参数, 可用于变量选择 |
 | 平滑惩罚 | $\int\{f''(t)\}^2\,dt$ | 抑制函数的剧烈弯曲 |
 
 $\lambda$ 越大, 对低复杂度模型的偏好越强.
@@ -211,7 +211,7 @@ $$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
 
 ## 偏差-方差分解
 
-设 $Y=f_{0}(X)+\varepsilon,\quad\mathbb{E}(\varepsilon\mid{}X)=0,\quad\operatorname{Var}(\varepsilon\mid{}X)=\sigma^{2}.$
+设 $Y=f_{0}(X)+\epsilon,\quad\mathbb{E}(\epsilon\mid{}X)=0,\quad\operatorname{Var}(\epsilon\mid{}X)=\sigma^{2}.$
 
 对固定输入 x, 平方预测误差可分解为:
 

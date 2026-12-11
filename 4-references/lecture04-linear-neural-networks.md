@@ -273,7 +273,7 @@ print("test mean:", np.round(X_eval.mean(0)[:3], 3))
 
 三种实现都使用:
 
-$$p_{i}=\sigma(x_{i}^{\top}w+b),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^{n}[-y_{i}\log{}p_{i}-(1-y_{i})\log(1-p_{i})]+\frac{\lambda}{2}\lVert{}w\rVert_{2}^{2}.$$
+$$p_{i}=\sigma(x_{i}^{\top}w+b),\quad\min_{w,b}\frac{1}{n}\sum_{i=1}^{n}[-y_{i}\log{}p_{i}-(1-y_{i})\log(1-p_{i})]+\frac{\lambda}{2}\|w\|_{2}^{2}.$$
 
 **比较重点**: 函数形式与目标完全相同; 只改变梯度怎样获得, 参数怎样更新.
 
@@ -387,7 +387,7 @@ objective 含交叉熵与 $L_2$ 惩罚; 梯度长度衡量参数是否接近稳�
 | Newton 法 | 2.804 | -1.975 | 1.685 | -1.377 |
 | 手写梯度下降 | 2.803 | -1.975 | 1.685 | -1.377 |
 
-$$\cos(w_{\mathrm{logit}},w_{\mathrm{net}})=1.000000,\quad\max_{i}\lvert{}p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}\rvert=9.5\times10^{-5}.$$
+$$\cos(w_{\mathrm{logit}},w_{\mathrm{net}})=1.000000,\quad\max_{i}|p_{i}^{\mathrm{logit}}-p_{i}^{\mathrm{net}}|=9.5\times10^{-5}.$$
 
 优化路径不同, 但参数方向和测试概率几乎完全一致.
 
