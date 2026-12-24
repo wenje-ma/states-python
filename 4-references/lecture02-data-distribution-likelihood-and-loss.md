@@ -36,7 +36,7 @@ $$L:\mathcal{Y}\times\mathcal{A}\longrightarrow\left[0,\infty\right),$$
 
 ## 条件分布
 
-对监督学习, 模型常直接描述 $p_{\theta}(y\mid{}x)$, 即给定输入 $X=x$ 时, 输出 $Y$ 的条件分布.
+对监督学习, 模型常直接描述 $p_{\theta}(y\vert{}x)$, 即给定输入 $X=x$ 时, 输出 $Y$ 的条件分布.
 
 | 任务 | 条件分布 | 模型输出 |
 |---|---|---|
@@ -49,12 +49,12 @@ $$L:\mathcal{Y}\times\mathcal{A}\longrightarrow\left[0,\infty\right),$$
 
 ## 概率与密度
 
-$p_{\theta}(y\mid{}x)$ 可表示概率质量函数或概率密度函数.
+$p_{\theta}(y\vert{}x)$ 可表示概率质量函数或概率密度函数.
 
-- **离散输出**: $p_{\theta}(y\mid{}x)=P_{\theta}(Y=y\mid{}X=x)$, 可直接解释为概率;
-- **连续输出**: $p_{\theta}(y\mid{}x)$ 是密度, 区间概率由积分得到:
+- **离散输出**: $p_{\theta}(y\vert{}x)=P_{\theta}(Y=y\vert{}X=x)$, 可直接解释为概率;
+- **连续输出**: $p_{\theta}(y\vert{}x)$ 是密度, 区间概率由积分得到:
 
-$$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,dy.$$
+$$P_{\theta}(a\leq{}Y\leq{}b\vert{}X=x)=\int_{a}^{b}p_{\theta}(y\vert{}x)\,dy.$$
 
 > 说明: 连续变量在单点上的概率为零. 似然使用观测点处的密度值, 而不是"该点发生的概率".
 
@@ -62,13 +62,13 @@ $$P_{\theta}(a\leq{}Y\leq{}b\mid{}X=x)=\int_{a}^{b}p_{\theta}(y\mid{}x)\,dy.$$
 
 观测到 $(x,y)$ 后, 将数据固定, 把
 
-$$\mathcal{L}(\theta;x,y)=p_{\theta}(y\mid{}x)$$
+$$\mathcal{L}(\theta;x,y)=p_{\theta}(y\vert{}x)$$
 
 视为参数 $\theta$ 的函数, 称为**似然函数**.
 
 | 表达 | 固定对象 | 变化对象 |
 |---|---|---|
-| 分布 $p_{\theta}(y\mid{}x)$ | 参数 $\theta$, 输入 $x$ | 可能输出 $y$ |
+| 分布 $p_{\theta}(y\vert{}x)$ | 参数 $\theta$, 输入 $x$ | 可能输出 $y$ |
 | 似然 $\mathcal{L}(\theta;x,y)$ | 观测数据 $(x,y)$ | 参数 $\theta$ |
 
 $$\hat{\theta}_{\mathrm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\mathcal{L}(\theta;x,y).$$
@@ -79,7 +79,7 @@ $$\hat{\theta}_{\mathrm{MLE}}\in\underset{\theta\in\Theta}{\arg\max}\,\mathcal{L
 
 对独立样本 $\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n}$, **条件似然**为:
 
-$$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\vert{}x_{i}).$$
 
 - 每一项评价模型对一个观测输出的支持程度;
 - 独立性使联合条件密度分解为乘积;
@@ -87,13 +87,13 @@ $$\mathcal{L}_{n}(\theta)=\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
 
 最大似然估计为:
 
-$$\hat{\theta}_{\mathrm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\hat{\theta}_{\mathrm{MLE}}\in\arg\max_{\theta\in\Theta}\prod_{i=1}^{n}p_{\theta}(y_{i}\vert{}x_{i}).$$
 
 ## 对数似然
 
 对数函数严格递增, 因此最大化似然等价于最大化对数似然:
 
-$$\ell_{n}(\theta)=\log\mathcal{L}_{n}(\theta)=\sum_{i=1}^{n}\log{}p_{\theta}(y_{i}\mid{}x_{i}).$$
+$$\ell_{n}(\theta)=\log\mathcal{L}_{n}(\theta)=\sum_{i=1}^{n}\log{}p_{\theta}(y_{i}\vert{}x_{i}).$$
 
 取对数有两个作用:
 
@@ -106,7 +106,7 @@ $$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\max_{\theta}\ell_{n}(\theta).$$
 
 优化通常写为最小化问题, 因此定义**单样本负对数似然损失**:
 
-$$L_{\theta}(x,y)=-\log{}p_{\theta}(y\mid{}x).$$
+$$L_{\theta}(x,y)=-\log{}p_{\theta}(y\vert{}x).$$
 
 样本平均负对数似然为:
 
@@ -114,15 +114,15 @@ $$\frac{1}{n}\sum_{i=1}^{n}L_{\theta}(x_{i},y_{i})=-\frac{1}{n}\ell_{n}(\theta).
 
 因而:
 
-$$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\min_{\theta}\frac{1}{n}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})].$$
+$$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\min_{\theta}\frac{1}{n}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\vert{}x_{i})].$$
 
 ### 概念对照表
 
 | 概念 | 数学形式 | 作用 |
 |---|---|---|
-| 条件分布 | $p_{\theta}(y\mid{}x)$ | 描述输出的随机规律 |
-| 似然 | $\mathcal{L}_{n}(\theta)=\prod_{i}p_{\theta}(y_i\mid{}x_i)$ | 用观测数据比较参数 |
-| 单样本损失 | $L_{\theta}(x_i,y_i)=-\log{}p_{\theta}(y_i\mid{}x_i)$ | 衡量单个观测的偏离 |
+| 条件分布 | $p_{\theta}(y\vert{}x)$ | 描述输出的随机规律 |
+| 似然 | $\mathcal{L}_{n}(\theta)=\prod_{i}p_{\theta}(y_i\vert{}x_i)$ | 用观测数据比较参数 |
+| 单样本损失 | $L_{\theta}(x_i,y_i)=-\log{}p_{\theta}(y_i\vert{}x_i)$ | 衡量单个观测的偏离 |
 | 样本目标 | $\frac{1}{n}\sum_{i}L_{\theta}(x_i,y_i)$ | 汇总样本并用于优化 |
 
 分布假设不同, 导出的负对数似然损失也不同.
@@ -131,11 +131,11 @@ $$\arg\max_{\theta}\mathcal{L}_{n}(\theta)=\arg\min_{\theta}\frac{1}{n}\sum_{i=1
 
 设模型给出条件均值 $f_{\theta}(x)$, 并假定
 
-$$Y\mid{}X=x\sim{}N(f_{\theta}(x),\sigma^{2}).$$
+$$Y\vert{}X=x\sim{}N(f_{\theta}(x),\sigma^{2}).$$
 
 条件密度为:
 
-$$p_{\theta}(y\mid{}x)=\frac{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\frac{(y-f_{\theta}(x))^{2}}{2\sigma^{2}}\}.$$
+$$p_{\theta}(y\vert{}x)=\frac{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\frac{(y-f_{\theta}(x))^{2}}{2\sigma^{2}}\}.$$
 
 该假设包含两层含义:
 
@@ -146,11 +146,11 @@ $$p_{\theta}(y\mid{}x)=\frac{1}{\sqrt{2\pi\sigma^{2}}}\exp\{-\frac{(y-f_{\theta}
 
 对正态条件密度取负对数:
 
-$$-\log{}p_{\theta}(y\mid{}x)=\frac{1}{2}\log(2\pi\sigma^{2})+\frac{1}{2\sigma^{2}}(y-f_{\theta}(x))^{2}.$$
+$$-\log{}p_{\theta}(y\vert{}x)=\frac{1}{2}\log(2\pi\sigma^{2})+\frac{1}{2\sigma^{2}}(y-f_{\theta}(x))^{2}.$$
 
 若 $\sigma^{2}$ 固定, 则第一项与 $\theta$ 无关, 第二项只是平方误差的正常数倍. 因此:
 
-$$\arg\min_{\theta}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})]=\arg\min_{\theta}\sum_{i=1}^{n}(y_{i}-f_{\theta}(x_{i}))^{2}.$$
+$$\arg\min_{\theta}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\vert{}x_{i})]=\arg\min_{\theta}\sum_{i=1}^{n}(y_{i}-f_{\theta}(x_{i}))^{2}.$$
 
 **命题 1**: 固定方差的正态回归中, 最大似然估计等价于最小化平方损失.
 
@@ -170,11 +170,11 @@ $$\arg\min_{\theta}\sum_{i=1}^{n}[-\log{}p_{\theta}(y_{i}\mid{}x_{i})]=\arg\min_
 
 二分类标签取 $Y\in\{0,1\}$. 模型输出
 
-$$p_{\theta}(x)=P_{\theta}(Y=1\mid{}X=x).$$
+$$p_{\theta}(x)=P_{\theta}(Y=1\vert{}X=x).$$
 
 Bernoulli 条件概率质量函数可统一写为:
 
-$$p_{\theta}(y\mid{}x)=p_{\theta}(x)^{y}\{1-p_{\theta}(x)\}^{1-y}.$$
+$$p_{\theta}(y\vert{}x)=p_{\theta}(x)^{y}\{1-p_{\theta}(x)\}^{1-y}.$$
 
 | 观测标签 | 代入后的概率 | 含义 |
 |---|---|---|
@@ -271,7 +271,7 @@ $$z=\boldsymbol{w}^{\mathsf{T}}\boldsymbol{x}+b,\quad{}z\in\mathbb{R}.$$
 
 对二分类问题, 使用 Sigmoid 函数将 logit 转换为概率:
 
-$$p=P(Y=1\mid\boldsymbol{x})=\sigma(z)=\frac{1}{1+\exp(-z)}.$$
+$$p=P(Y=1\vert\boldsymbol{x})=\sigma(z)=\frac{1}{1+\exp(-z)}.$$
 
 | logit z | 概率 $\sigma(z)$ | 模型判断 |
 |---|---|---|
@@ -289,7 +289,7 @@ $$p_{\theta}(x)=(p_{\theta,1}(x),\cdots,p_{\theta,K}(x)),\quad\sum_{c=1}^{K}p_{\
 
 类别分布可写为:
 
-$$p_{\theta}(y\mid{}x)=\prod_{c=1}^{K}p_{\theta,c}(x)^{I(y=c)}.$$
+$$p_{\theta}(y\vert{}x)=\prod_{c=1}^{K}p_{\theta,c}(x)^{I(y=c)}.$$
 
 指示函数 $I(y=c)$ 只在真实类别处取 1, 其余类别取 0.
 
@@ -585,4 +585,4 @@ $$R_{\mathrm{emp}}(\theta)=\frac{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^
 
 **核心关系**:
 
-$$p_{\theta}(y\mid{}x)\Longrightarrow\mathcal{L}_{n}(\theta)\Longrightarrow-\frac{1}{n}\log\mathcal{L}_{n}(\theta)\Longrightarrow{}R_{\mathrm{emp}}(\theta).$$
+$$p_{\theta}(y\vert{}x)\Longrightarrow\mathcal{L}_{n}(\theta)\Longrightarrow-\frac{1}{n}\log\mathcal{L}_{n}(\theta)\Longrightarrow{}R_{\mathrm{emp}}(\theta).$$

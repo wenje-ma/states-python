@@ -175,9 +175,9 @@ $$R_{\mathrm{test}}(\hat{f})=\frac{1}{m}\sum_{i=1}^{m}L\{Y_{i}^{\mathrm{te}},\ha
 
 **命题 2**: 若测试集与模型构造过程独立, 并与训练数据来自同一分布, 则
 
-$$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
+$$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\vert\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
 
-原因是给定 $\hat{f}$ 后, 每个测试损失均满足 $\mathbb{E}[L\{Y_i^{\mathrm{te}},\hat{f}(X_i^{\mathrm{te}})\}\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f})$.
+原因是给定 $\hat{f}$ 后, 每个测试损失均满足 $\mathbb{E}[L\{Y_i^{\mathrm{te}},\hat{f}(X_i^{\mathrm{te}})\}\vert\hat{f}]=R_{\mathrm{exp}}(\hat{f})$.
 
 ## 独立性
 
@@ -211,11 +211,11 @@ $$\mathbb{E}[R_{\mathrm{test}}(\hat{f})\mid\hat{f}]=R_{\mathrm{exp}}(\hat{f}).$$
 
 ## 偏差-方差分解
 
-设 $Y=f_{0}(X)+\epsilon,\quad\mathbb{E}(\epsilon\mid{}X)=0,\quad\operatorname{Var}(\epsilon\mid{}X)=\sigma^{2}.$
+设 $Y=f_{0}(X)+\epsilon,\quad\mathbb{E}(\epsilon\vert{}X)=0,\quad\operatorname{Var}(\epsilon\vert{}X)=\sigma^{2}.$
 
 对固定输入 x, 平方预测误差可分解为:
 
-$$\mathbb{E}[(Y-\hat{f}_{\mathcal{D}}(x))^{2}\mid{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\hat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\operatorname{Var}_{\mathcal{D}}\{\hat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
+$$\mathbb{E}[(Y-\hat{f}_{\mathcal{D}}(x))^{2}\vert{}X=x]=\underbrace{(f_{0}(x)-\mathbb{E}_{\mathcal{D}}\hat{f}_{\mathcal{D}}(x))^{2}}_{\text{偏差}^{2}}+\underbrace{\operatorname{Var}_{\mathcal{D}}\{\hat{f}_{\mathcal{D}}(x)\}}_{\text{方差}}+\underbrace{\sigma^{2}}_{\text{不可约误差}}.$$
 
 ### 偏差与方差
 
