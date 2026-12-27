@@ -25,7 +25,7 @@ $$\mathcal{D}_{n}=\{(x_{i},y_{i})\}_{i=1}^{n},\quad\mathcal{F}=\{f_{\theta}:\the
 
 **定义 1 (损失函数) **: 设真实输出为 $y\in\mathcal{Y}$, 模型行动或预测为 $a\in\mathcal{A}$. 损失函数是映射
 
-$$L:\mathcal{Y}\times\mathcal{A}\longrightarrow\left[0,\infty\right),$$
+$$L:\mathcal{Y}\times\mathcal{A}\to\left[0,\infty\right),$$
 
 其中 $L(y,a)$ 衡量预测 a 与真实输出 y 的偏离.
 
@@ -585,4 +585,4 @@ $$R_{\mathrm{emp}}(\theta)=\frac{1}{n}\sum_{i=1}^{n}(y_{i}-\beta_{0}-\sum_{j=1}^
 
 **核心关系**:
 
-$$p_{\theta}(y\vert{}x)\Longrightarrow\mathcal{L}_{n}(\theta)\Longrightarrow-\frac{1}{n}\log\mathcal{L}_{n}(\theta)\Longrightarrow{}R_{\mathrm{emp}}(\theta).$$
+$$p_{\theta}(y\vert{}x)\implies\mathcal{L}_{n}(\theta)\implies-\frac{1}{n}\log\mathcal{L}_{n}(\theta)\implies{}R_{\mathrm{emp}}(\theta).$$

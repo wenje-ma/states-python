@@ -298,7 +298,7 @@ batch: torch.Size([2, 3, 224, 224]) torch.float32
 
 大写字母表示随机变量, 小写字母表示观测值:
 
-$$X\longrightarrow{}x_{i},\quad{}Y\longrightarrow{}y_{i}.$$
+$$X\to{}x_{i},\quad{}Y\to{}y_{i}.$$
 
 - $(X,Y)$ 随机输入与随机输出;
 - $(x_i,y_i)$ 第 i 个实例的观测值;
@@ -367,7 +367,7 @@ $$(X_{i},Y_{i})\stackrel{\mathrm{i.i.d.}}{\sim}P(X,Y),\quad{}i=1,\ldots,n.$$
 
 强化学习的数据产生于智能体与环境的持续交互:
 
-$$S_{t}\longrightarrow{}A_{t}\longrightarrow(R_{t+1},S_{t+1}).$$
+$$S_{t}\to{}A_{t}\to(R_{t+1},S_{t+1}).$$
 
 - $S_t$: 时刻 t 的状态;
 - $A_t$: 智能体的动作;

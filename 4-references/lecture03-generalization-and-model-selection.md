@@ -83,7 +83,7 @@ $$\sqrt{\frac{\log(2/0.05)}{2\times500}}\approx0.061.$$
 
 设训练样本为 $\mathcal{D}_n$, 学习算法输出 $\hat{f}_{\mathcal{D}_n}$. 一种看似合理的推理是
 
-$$\mathbb{E}_{\mathcal{D}_n}R_{\mathrm{emp}}(f;\mathcal{D}_n)=R_{\mathrm{exp}}(f)\quad\Longrightarrow\quad{}R_{\mathrm{emp}}(\hat{f}_{\mathcal{D}_n})\approx{}R_{\mathrm{exp}}(\hat{f}_{\mathcal{D}_n}).$$
+$$\mathbb{E}_{\mathcal{D}_n}R_{\mathrm{emp}}(f;\mathcal{D}_n)=R_{\mathrm{exp}}(f)\quad\implies\quad{}R_{\mathrm{emp}}(\hat{f}_{\mathcal{D}_n})\approx{}R_{\mathrm{exp}}(\hat{f}_{\mathcal{D}_n}).$$
 
 **问题在于**: 等式只对预先固定的 f 成立. 对数据选出的 $\hat{f}_{\mathcal{D}_n}$,
 

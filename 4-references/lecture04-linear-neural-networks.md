@@ -41,7 +41,7 @@ $$z=\sum_{j=1}^{p}w_{j}x^{(j)}+b=w^{\top}x+b,\quad{}h=\psi(z).$$
 
 无隐藏层网络中, 输入直接连接到输出神经元:
 
-$$x\longrightarrow{}z=w^{\top}x+b\longrightarrow\hat{y}=\psi(z).$$
+$$x\to{}z=w^{\top}x+b\to\hat{y}=\psi(z).$$
 
 > 说明: 输入层只表示输入变量, 通常不计为可训练层. 本讲把这种结构称为"无隐藏层网络".
 
@@ -486,7 +486,7 @@ with torch.no_grad():
 
 1943 年的问题: 如果神经元只有"激活"和"不激活"两种状态, 思维能否写成逻辑运算?
 
-$$z=\mathbf{1}\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\}\quad\Longrightarrow\quad\text{AND,OR,NOT等逻辑规则}.$$
+$$z=\mathbf{1}\{\sum_{j=1}^{p}w_{j}x_{j}\geq\theta\}\quad\implies\quad\text{AND,OR,NOT等逻辑规则}.$$
 
 - McCulloch 提出神经问题, Pitts 提供逻辑工具;
 - 两人将神经活动写成命题逻辑.
